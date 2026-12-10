@@ -1,0 +1,28 @@
+Jenis Font Poppins Bold
+
+Warna | Kode Hex | Keterangan
+Hitam Elegan | #1F1F1F | Untuk teks utama (judul, isi paragraf).
+Biru Mohef | #0056D2 | Untuk aksen, highlight, subjudul, link.
+Biru tua Mohef | Hex Code: #0A2A35 | RGB: rgb(10, 42, 53)
+Abu Tua | #555555 | Untuk teks sekunder (catatan kecil, footnote).
+Putih | #FFFFFF | Untuk background kontras (misal background biru).
+
+
+[LOGO Mohef]  
+**INVOICE**  
+No: MOHEF-001  
+Tanggal: [DD/MM/YYYY]  
+
+**Kepada:**  
+Nama Pembeli: __________________  
+Alamat: ________________________  
+
+**Detail Pembayaran:**  
+| No | Nama Produk | Qty | Harga Satuan | Total     |  
+|----|-------------|-----|--------------|-----------|  
+| 1  | [Produk 1]  | 2   | Rp 50.000    | Rp 100.000|  
+| 2  | [Produk 2]  | 1   | Rp 75.000    | Rp 75.000 |  
+
+**Total Pembayaran:** Rp 175.000  
+Metode Pembayaran: Transfer Bank (BCA 123xxx a/n Mohef)  
+Catatan: Pembayaran jatuh tempo dalam 2 hari.  
