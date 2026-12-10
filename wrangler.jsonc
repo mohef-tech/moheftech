@@ -1,0 +1,12 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "moheftech",
+    // Tanggal pemasangan Fase 1 (2026-12-10) sesuai panduan compatibility_date Cloudflare Workers:
+    // https://developers.cloudflare.com/workers/configuration/compatibility-dates/
+    "compatibility_date": "2026-12-10",
+    "assets": {
+        "directory": "./dist",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+    }
+}
