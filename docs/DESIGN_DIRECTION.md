@@ -172,7 +172,7 @@ Acuan dasar adalah [docs/brand/logo-mockup.jpg](./brand/logo-mockup.jpg): logoma
 | **Monokrom Gelap / Terang** | `#0A2A35` / `#FFFFFF` | `#0A2A35` / `#FFFFFF` | Cadangan khusus cetakan satu warna atau ukuran mikro di bawah `20px`. |
 
 - **Susunan Lockup:**
-  - **Horizontal (Utama untuk Web):** Logomark di kiri + wordmark di kanan; menjaga tinggi header tetap ringkas di layar mobile. *(Penulisan teks wordmark di header, `Mohef` atau `Mohef Tech`, dikunci pada diskusi Navigasi Langkah 2.)*
+  - **Horizontal (Utama untuk Web):** Logomark di kiri + wordmark `Mohef` di kanan sesuai [logo-mockup.jpg](./brand/logo-mockup.jpg); menjaga tinggi header tetap ringkas di layar mobile, dengan `aria-label="Mohef Tech — Beranda"` pada tautan logo header.
   - **Vertikal / Stacked (Sesuai Mokup):** Dipakai hanya bila diperlukan pada gambar pratinjau tautan (Open Graph) atau aset dokumen identitas, bukan di header web.
 - **Ruang Bebas (*Clear Space*):** Minimum `0.5x` tinggi logomark di keempat sisi.
 - **Ukuran Minimum di Web:** Tinggi logomark minimum `24px` di mobile dan `28px–32px` di desktop.
@@ -183,7 +183,7 @@ Acuan dasar adalah [docs/brand/logo-mockup.jpg](./brand/logo-mockup.jpg): logoma
 - **Paket Berkas saat Implementasi:**
   - `favicon.svg`: vektor adaptif memakai `@media (prefers-color-scheme: dark)` (latar transparan; bilah `#0056D2` + sudut `#0A2A35` pada tab terang, dan bilah `#63A4FF` + sudut `#FFFFFF` pada tab gelap).
   - `favicon.ico` (`32x32`): cadangan browser lama pada latar transparan atau persegi terang.
-  - `apple-touch-icon.png` (`180x180`): logomark varian terang di atas latar penuh `#FFFFFF` (atau varian inversi di atas `#0A2A35` — dikunci di Langkah 2 bersamaan dengan distribusi warna gelap).
+  - `apple-touch-icon.png` (`180x180`): logomark varian terang di atas latar penuh `#FFFFFF` (selaras dengan latar terang dominan website).
 
 ---
 
