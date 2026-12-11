@@ -1189,3 +1189,23 @@ html[data-reveal-ready] .reveal.is-visible {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   Judul Per Kata (Lenis + Motion, 11 Des 2026)
+   Topeng overflow-hidden per kata; posisi awal diatur Motion via JS saja,
+   jadi tanpa JS judul tetap tampil utuh. Padding bawah menjaga descender
+   (j, g, p) tidak terpotong topeng.
+   ========================================================================== */
+
+.word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-block-end: 0.12em;
+    margin-block-end: -0.12em;
+}
+
+.word {
+    display: inline-block;
+    will-change: transform;
+}

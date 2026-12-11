@@ -1,5 +1,6 @@
 ---
 import '../styles/pages.css';
+import 'lenis/dist/lenis.css';
 import '../styles/tokens.css';
 import '../styles/fonts.css';
 import '../styles/base.css';
@@ -53,6 +54,36 @@ const currentPath = Astro.url.pathname;
     }
     <Footer />
     <script>
+      import Lenis from 'lenis';
+      import { animate, inView, stagger } from 'motion';
+
+      new Lenis({ autoRaf: true, anchors: true });
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduceMotion) {
+        document.querySelectorAll('[data-split-words]').forEach((heading) => {
+          const words = Array.from(heading.querySelectorAll('.word'));
+          if (words.length === 0) {
+            return;
+          }
+
+          animate(words, { y: '110%' }, { duration: 0 });
+
+          inView(heading, () => {
+            if (heading.hasAttribute('data-words-animated')) {
+              return;
+            }
+            heading.setAttribute('data-words-animated', 'true');
+            animate(
+              words,
+              { y: ['110%', '0%'] },
+              { duration: 0.7, delay: stagger(0.05), ease: [0.22, 1, 0.36, 1] },
+            );
+          });
+        });
+      }
+
       document.documentElement.dataset.revealReady = 'true';
 
       const revealTargets = document.querySelectorAll('.reveal');
