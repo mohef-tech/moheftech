@@ -67,13 +67,20 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         </p>
       </div>
 
-      <ul class="segment-list">
-        {SEGMENTS.map((segment, index) => (
-          <li class="segment-item reveal" style={`--reveal-delay: ${index * 80}ms`}>
-            {segment.name}
-          </li>
-        ))}
-      </ul>
+      <div class="segment-marquee reveal">
+        <div class="segment-marquee__track">
+          <ul class="segment-marquee__set">
+            {SEGMENTS.map((segment) => (
+              <li class="segment-marquee__item">{segment.name}</li>
+            ))}
+          </ul>
+          <ul class="segment-marquee__set" aria-hidden="true">
+            {SEGMENTS.map((segment) => (
+              <li class="segment-marquee__item">{segment.name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
