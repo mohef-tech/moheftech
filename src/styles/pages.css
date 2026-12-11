@@ -667,3 +667,202 @@
         inline-size: auto;
     }
 }
+
+/* ==========================================================================
+   Kemunculan Halus Saat Scroll (Perintah 11 Des 2026)
+   Hanya aktif bila JavaScript berjalan; tanpa JS semua konten langsung tampil.
+   ========================================================================== */
+
+html[data-reveal-ready] .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity var(--motion-duration-reveal) var(--motion-ease),
+        transform var(--motion-duration-reveal) var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-reveal-ready] .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Tumpukan Kartu Solusi di Beranda (Perintah 11 Des 2026)
+   Tiga kartu bertumpuk: tengah penuh di depan, kiri-kanan mengecil dan redup.
+   ========================================================================== */
+
+.solution-deck {
+    margin-block-start: var(--space-8);
+}
+
+.deck-stage {
+    position: relative;
+    block-size: 33rem;
+}
+
+@media (min-width: 48rem) {
+    .deck-stage {
+        block-size: 27rem;
+    }
+}
+
+.deck-card {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    inline-size: min(34rem, calc(100% - 3rem));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-8);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background-color: var(--neutral-0);
+    box-shadow: var(--shadow-deck);
+    transition:
+        transform var(--motion-duration-deck) var(--motion-ease),
+        opacity var(--motion-duration-deck) var(--motion-ease),
+        border-color var(--motion-duration) var(--motion-ease);
+}
+
+.deck-card[data-position='0'] {
+    z-index: 3;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.deck-card[data-position='1'] {
+    z-index: 2;
+    opacity: 0.55;
+    transform: translateX(calc(-50% + 4.5rem)) translateY(1.5rem) scale(0.9);
+    cursor: pointer;
+}
+
+.deck-card[data-position='2'] {
+    z-index: 2;
+    opacity: 0.55;
+    transform: translateX(calc(-50% - 4.5rem)) translateY(1.5rem) scale(0.9);
+    cursor: pointer;
+}
+
+@media (min-width: 48rem) {
+    .deck-card[data-position='1'] {
+        transform: translateX(calc(-50% + 9rem)) translateY(1.5rem) scale(0.88);
+    }
+
+    .deck-card[data-position='2'] {
+        transform: translateX(calc(-50% - 9rem)) translateY(1.5rem) scale(0.88);
+    }
+}
+
+.deck-card[data-position='0']:hover {
+    border-color: var(--border-control);
+}
+
+.deck-card[data-position='1'] a,
+.deck-card[data-position='2'] a {
+    pointer-events: none;
+}
+
+.deck-card__model {
+    color: var(--text-secondary);
+    font-size: var(--text-meta);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-meta);
+}
+
+.deck-card__summary {
+    color: var(--text-secondary);
+}
+
+.deck-card__boundary {
+    color: var(--text-primary);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+}
+
+.deck-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-start: auto;
+    padding-block-start: var(--space-4);
+}
+
+.deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-start: var(--space-6);
+}
+
+.deck-counter {
+    color: var(--text-secondary);
+    font-size: var(--text-num);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-num);
+    letter-spacing: var(--tracking-num);
+    font-variant-numeric: tabular-nums;
+}
+
+.deck-dots {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.deck-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+.deck-dot__mark {
+    display: block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background-color: var(--line-light-control);
+    transition:
+        inline-size var(--motion-duration) var(--motion-ease),
+        background-color var(--motion-duration) var(--motion-ease);
+}
+
+.deck-dot[aria-current='true'] .deck-dot__mark {
+    inline-size: 1.5rem;
+    background-color: var(--accent);
+}
+
+.deck-arrows {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.deck-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border: 1px solid var(--border-control);
+    border-radius: 50%;
+    background-color: var(--neutral-0);
+    color: var(--text-primary);
+    transition:
+        background-color var(--motion-duration) var(--motion-ease),
+        border-color var(--motion-duration) var(--motion-ease);
+}
+
+.deck-arrow:hover {
+    background-color: var(--neutral-100);
+    border-color: var(--text-primary);
+}

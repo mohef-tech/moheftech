@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro';
+import { buildWhatsAppUrl } from '../config/site';
+import { SOLUTIONS } from '../data/solutions';
+
+const cards = SOLUTIONS.map((solution) => ({
+  ...solution,
+  whatsappUrl: buildWhatsAppUrl({ type: 'solution', solutionName: solution.name }),
+}));
+---
+
+<div class="solution-deck reveal" data-deck>
+  <div class="deck-stage">
+    {
+      cards.map((solution, index) => (
+        <article
+          class="deck-card"
+          data-deck-card
+          data-card-number={solution.number}
+          data-position={index === 0 ? '0' : index === 1 ? '1' : '2'}
+          aria-hidden={index === 0 ? undefined : 'true'}
+        >
+          <span class="solution-num tabular-num">{solution.number}</span>
+          <h3>{solution.name}</h3>
+          <p class="deck-card__model">{solution.modelLabel}</p>
+          <p class="deck-card__summary">{solution.shortSummary}</p>
+          <p class="deck-card__boundary">{solution.boundaryNote}</p>
+          <div class="deck-card__actions">
+            <a
+              href={solution.whatsappUrl}
+              class="btn-cta btn-cta--compact"
+              data-cta
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex={index === 0 ? undefined : -1}
+            >
+              <span>Konsultasi Gratis</span>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a
+              href={solution.href}
+              class="inline-action-link"
+              data-action
+              tabindex={index === 0 ? undefined : -1}
+            >
+              <span>Lihat rincian</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="deck-controls">
+    <p class="deck-counter" role="status" data-deck-status>01 / 03</p>
+    <div class="deck-dots">
+      {
+        cards.map((solution, index) => (
+          <button
+            type="button"
+            class="deck-dot"
+            data-deck-dot
+            aria-label={`Tampilkan solusi ${solution.number}: ${solution.name}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          >
+            <span class="deck-dot__mark" aria-hidden="true"></span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="deck-arrows">
+      <button type="button" class="deck-arrow" data-deck-prev aria-label="Solusi sebelumnya">
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <button type="button" class="deck-arrow" data-deck-next aria-label="Solusi berikutnya">
+        <Icon name="arrow-right" size={18} />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const deck = document.querySelector('[data-deck]');
+
+  if (deck instanceof HTMLElement) {
+    const cards = Array.from(deck.querySelectorAll('[data-deck-card]'));
+    const dots = Array.from(deck.querySelectorAll('[data-deck-dot]'));
+    const prevButton = deck.querySelector('[data-deck-prev]');
+    const nextButton = deck.querySelector('[data-deck-next]');
+    const status = deck.querySelector('[data-deck-status]');
+    let activeIndex = 0;
+
+    const applyPositions = () => {
+      cards.forEach((card, index) => {
+        const position = (index - activeIndex + cards.length) % cards.length;
+        card.setAttribute('data-position', String(position));
+        const isActive = position === 0;
+        if (isActive) {
+          card.removeAttribute('aria-hidden');
+        } else {
+          card.setAttribute('aria-hidden', 'true');
+        }
+        card.querySelectorAll('a[href]').forEach((link) => {
+          if (isActive) {
+            link.removeAttribute('tabindex');
+          } else {
+            link.setAttribute('tabindex', '-1');
+          }
+        });
+      });
+      dots.forEach((dot, index) => {
+        dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
+      });
+      const activeNumber = cards[activeIndex]?.getAttribute('data-card-number') ?? '01';
+      if (status) {
+        status.textContent = `${activeNumber} / 03`;
+      }
+    };
+
+    const goTo = (index: number) => {
+      activeIndex = (index + cards.length) % cards.length;
+      applyPositions();
+    };
+
+    prevButton?.addEventListener('click', () => {
+      goTo(activeIndex - 1);
+    });
+    nextButton?.addEventListener('click', () => {
+      goTo(activeIndex + 1);
+    });
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        goTo(index);
+      });
+    });
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        if (index !== activeIndex) {
+          goTo(index);
+        }
+      });
+    });
+    deck.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(activeIndex - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(activeIndex + 1);
+      }
+    });
+
+    applyPositions();
+  }
+</script>

@@ -25,6 +25,50 @@
     }
 }
 
+/* ==========================================================================
+   Header Pil Melayang Saat Scroll (Perintah 11 Des 2026)
+   ========================================================================== */
+
+.site-header {
+    transition:
+        background-color var(--motion-duration-pill) var(--motion-ease),
+        border-color var(--motion-duration-pill) var(--motion-ease);
+}
+
+.site-header__inner {
+    border: 1px solid transparent;
+    transition:
+        max-inline-size var(--motion-duration-pill) var(--motion-ease),
+        min-block-size var(--motion-duration-pill) var(--motion-ease),
+        margin-block-start var(--motion-duration-pill) var(--motion-ease),
+        padding-inline var(--motion-duration-pill) var(--motion-ease),
+        border-color var(--motion-duration-pill) var(--motion-ease),
+        border-radius var(--motion-duration-pill) var(--motion-ease),
+        background-color var(--motion-duration-pill) var(--motion-ease),
+        box-shadow var(--motion-duration-pill) var(--motion-ease);
+}
+
+.site-header.is-scrolled {
+    background-color: transparent;
+    border-block-end-color: transparent;
+}
+
+.site-header.is-scrolled .site-header__inner {
+    max-inline-size: 47.5rem;
+    min-block-size: 3.5rem;
+    margin-block-start: 1rem;
+    padding-inline: var(--space-6);
+    border-color: var(--border-subtle);
+    border-radius: 999px;
+    background-color: var(--neutral-0);
+    box-shadow: var(--shadow-pill);
+}
+
+.site-header.is-scrolled .header-logo svg {
+    block-size: 1.5rem;
+    inline-size: calc(1.5rem * 461.84 / 366.37);
+}
+
 .header-logo {
     display: inline-flex;
     align-items: center;
@@ -37,6 +81,9 @@
     flex-shrink: 0;
     block-size: 1.5rem;
     inline-size: calc(1.5rem * 461.84 / 366.37);
+    transition:
+        block-size var(--motion-duration-pill) var(--motion-ease),
+        inline-size var(--motion-duration-pill) var(--motion-ease);
 }
 
 @media (min-width: 64rem) {

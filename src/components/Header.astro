@@ -187,4 +187,25 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
       trigger.focus();
     });
   }
+
+  const header = document.querySelector('.site-header');
+
+  if (header instanceof HTMLElement) {
+    let headerTicking = false;
+
+    const updateHeaderState = () => {
+      headerTicking = false;
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+
+    const onHeaderScroll = () => {
+      if (!headerTicking) {
+        headerTicking = true;
+        window.requestAnimationFrame(updateHeaderState);
+      }
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', onHeaderScroll, { passive: true });
+  }
 </script>
