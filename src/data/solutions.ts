@@ -16,8 +16,11 @@ export interface SolutionCollaborationNote {
     readonly attributionText: string;
 }
 
+export type SolutionTone = 'mist' | 'blue' | 'navy';
+
 export interface SolutionGroup {
     readonly number: '01' | '02' | '03';
+    readonly tone: SolutionTone;
     readonly slug: SolutionSlug;
     readonly href: `/solusi/${SolutionSlug}`;
     readonly name: string;
@@ -34,6 +37,7 @@ export interface SolutionGroup {
 export const SOLUTIONS: readonly SolutionGroup[] = [
     {
         number: '01',
+        tone: 'mist',
         slug: 'it-terurus',
         href: '/solusi/it-terurus',
         name: 'IT Terurus',
@@ -66,6 +70,7 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
     },
     {
         number: '02',
+        tone: 'blue',
         slug: 'software-ai',
         href: '/solusi/software-ai',
         name: 'Software & AI',
@@ -88,6 +93,7 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
     },
     {
         number: '03',
+        tone: 'navy',
         slug: 'infrastruktur-perangkat',
         href: '/solusi/infrastruktur-perangkat',
         name: 'Infrastruktur & Perangkat',

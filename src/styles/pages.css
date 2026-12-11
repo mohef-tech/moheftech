@@ -874,6 +874,109 @@ html[data-reveal-ready] .reveal.is-visible {
 }
 
 /* ==========================================================================
+   Nada Pembeda Kotak Solusi (11 Des 2026, rujukan Elevo)
+   Tiap kelompok langsung dikenali dari warnanya: 01 mist, 02 biru Mohef,
+   03 navy. Sapuan hover tiap nada dipilih agar teks di atasnya tetap
+   terbaca: mist disapu biru, biru disapu navy, navy disapu biru muda.
+   ========================================================================== */
+
+.solution-column--tone-mist {
+    background: #ebf2f7;
+}
+
+.solution-column--tone-blue {
+    background: #0056d2;
+}
+
+.solution-column--tone-blue::before {
+    background: #0a2a35;
+}
+
+.solution-column--tone-blue .solution-column__head {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.solution-column--tone-blue .solution-column__number {
+    color: #63a4ff;
+}
+
+.solution-column--tone-blue h3,
+.solution-column--tone-blue .solution-column__summary,
+.solution-column--tone-blue .solution-column__boundary {
+    color: #ffffff;
+}
+
+.solution-column--tone-blue .btn-cta {
+    background: #ffffff;
+    color: #0056d2;
+}
+
+.solution-column--tone-blue .inline-action-link {
+    color: #ffffff;
+}
+
+.solution-column--tone-navy {
+    background: #0a2a35;
+}
+
+.solution-column--tone-navy::before {
+    background: #63a4ff;
+}
+
+.solution-column--tone-navy .solution-column__head {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.solution-column--tone-navy .solution-column__number {
+    color: #63a4ff;
+}
+
+.solution-column--tone-navy h3,
+.solution-column--tone-navy .solution-column__summary,
+.solution-column--tone-navy .solution-column__boundary {
+    color: #ffffff;
+}
+
+.solution-column--tone-navy .btn-cta {
+    background: #ffffff;
+    color: #0a2a35;
+}
+
+.solution-column--tone-navy .inline-action-link {
+    color: #ffffff;
+}
+
+.solution-column--tone-navy:hover .solution-column__head,
+.solution-column--tone-navy:focus-within .solution-column__head {
+    color: rgba(10, 42, 53, 0.85);
+}
+
+.solution-column--tone-navy:hover .solution-column__number,
+.solution-column--tone-navy:focus-within .solution-column__number {
+    color: #0056d2;
+}
+
+.solution-column--tone-navy:hover h3,
+.solution-column--tone-navy:focus-within h3,
+.solution-column--tone-navy:hover .solution-column__summary,
+.solution-column--tone-navy:focus-within .solution-column__summary,
+.solution-column--tone-navy:hover .solution-column__boundary,
+.solution-column--tone-navy:focus-within .solution-column__boundary {
+    color: #0a2a35;
+}
+
+.solution-column--tone-navy:hover .btn-cta,
+.solution-column--tone-navy:focus-within .btn-cta {
+    background: #0a2a35;
+    color: #ffffff;
+}
+
+.solution-column--tone-navy:hover .inline-action-link,
+.solution-column--tone-navy:focus-within .inline-action-link {
+    color: #0a2a35;
+}
+
+/* ==========================================================================
    Marquee Segmen Berjalan (Perintah 11 Des 2026 — ala AnugrahPratama)
    Dua set identik untuk putaran mulus; jeda saat hover/fokus; diam bila
    prefers-reduced-motion.

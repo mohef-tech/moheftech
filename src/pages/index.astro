@@ -57,7 +57,7 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
 
       <ul class="solution-columns reveal">
         {SOLUTIONS.map((solution) => (
-          <li class="solution-column">
+          <li class={`solution-column solution-column--tone-${solution.tone}`}>
             <p class="solution-column__head">
               <span class="solution-column__number tabular-num">{solution.number}</span>
               <span class="solution-column__name">{solution.name}</span>
