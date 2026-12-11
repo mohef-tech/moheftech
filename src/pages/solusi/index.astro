@@ -32,12 +32,10 @@ import { SOLUTIONS, SOLUTION_BOUNDARY_SUMMARY } from '../../data/solutions';
       <ul class="editorial-list">
         {SOLUTIONS.map((solution) => (
           <li class="editorial-row">
-            <div class="editorial-row__head">
-              <span class="solution-num tabular-num">{solution.number}</span>
-              <h3>{solution.name}</h3>
-            </div>
+            <span class="solution-num tabular-num">{solution.number}</span>
             <div class="editorial-row__body">
-              <p class="solution-model">{solution.modelLabel}</p>
+              <p class="solution-model">{solution.name} · {solution.modelLabel}</p>
+              <h3>{solution.benefitHeadline}</h3>
               <p class="editorial-row__summary">{solution.shortSummary}</p>
             </div>
             <div class="editorial-row__action">

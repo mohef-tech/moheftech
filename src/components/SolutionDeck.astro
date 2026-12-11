@@ -21,8 +21,8 @@ const cards = SOLUTIONS.map((solution) => ({
           aria-hidden={index === 0 ? undefined : 'true'}
         >
           <span class="solution-num tabular-num">{solution.number}</span>
-          <h3>{solution.name}</h3>
-          <p class="deck-card__model">{solution.modelLabel}</p>
+          <p class="deck-card__model">{solution.name}</p>
+          <h3>{solution.benefitHeadline}</h3>
           <p class="deck-card__summary">{solution.shortSummary}</p>
           <p class="deck-card__boundary">{solution.boundaryNote}</p>
           <div class="deck-card__actions">
