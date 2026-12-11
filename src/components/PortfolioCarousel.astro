@@ -1,0 +1,209 @@
+---
+import Icon from './Icon.astro';
+import { PORTFOLIO_ITEMS } from '../data/portfolio';
+
+const totalLabel = `0${PORTFOLIO_ITEMS.length}`;
+---
+
+<div class="portfolio-carousel reveal" data-carousel>
+  <div class="portfolio-stage" data-carousel-stage>
+    {
+      PORTFOLIO_ITEMS.map((item, index) => (
+        <article
+          class="portfolio-card"
+          data-carousel-card
+          data-position={index === 0 ? '0' : index === 1 ? '1' : '2'}
+          aria-hidden={index === 0 ? undefined : 'true'}
+        >
+          <p class="portfolio-card__top">
+            <span class="portfolio-card__category">{item.category}</span>
+            <span class="portfolio-card__number tabular-num">{item.number}</span>
+          </p>
+          <h3>{item.headline}</h3>
+          <div class="portfolio-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 320 160" fill="none" aria-hidden="true" focusable="false">
+              <path d="M36 148 A112 112 0 0 1 284 148" stroke="currentColor" stroke-width="1.5" />
+              <path d="M68 148 A80 80 0 0 1 252 148" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+              <path d="M100 148 A48 48 0 0 1 220 148" stroke="currentColor" stroke-width="1.5" opacity="0.45" />
+              <line x1="160" y1="148" x2="160" y2="36" stroke="currentColor" stroke-width="1.5" opacity="0.45" />
+              <line x1="160" y1="148" x2="236" y2="76" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+              <line x1="160" y1="148" x2="84" y2="76" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+              <circle cx="160" cy="36" r="4" fill="currentColor" />
+              <circle cx="236" cy="76" r="4" fill="currentColor" />
+              <circle cx="84" cy="76" r="4" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="portfolio-card__foot">
+            <p class="portfolio-card__title">{item.title}</p>
+            <p class="portfolio-card__counter tabular-num">
+              {item.number} / {totalLabel}
+            </p>
+            {
+              item.href && (
+                <a
+                  href={item.href}
+                  class="inline-action-link"
+                  data-action
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabindex={index === 0 ? undefined : -1}
+                >
+                  <span>{item.hrefLabel ?? 'Lihat'}</span>
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              )
+            }
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="portfolio-controls">
+    <p class="portfolio-status" role="status" data-carousel-status>01 / {totalLabel}</p>
+    <div class="portfolio-dots">
+      {
+        PORTFOLIO_ITEMS.map((item, index) => (
+          <button
+            type="button"
+            class="portfolio-dot"
+            data-carousel-dot
+            aria-label={`Tampilkan karya ${item.number}: ${item.title}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          >
+            <span class="portfolio-dot__mark" aria-hidden="true"></span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="portfolio-arrows">
+      <button type="button" class="portfolio-arrow" data-carousel-prev aria-label="Karya sebelumnya">
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <button type="button" class="portfolio-arrow" data-carousel-next aria-label="Karya berikutnya">
+        <Icon name="arrow-right" size={18} />
+      </button>
+    </div>
+    <button type="button" class="portfolio-pause" data-carousel-pause aria-pressed="false">
+      Jeda
+    </button>
+  </div>
+</div>
+
+<script>
+  const carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    const stage = carousel.querySelector('[data-carousel-stage]');
+    const cards = Array.from(carousel.querySelectorAll('[data-carousel-card]'));
+    const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+    const status = carousel.querySelector('[data-carousel-status]');
+    const prevButton = carousel.querySelector('[data-carousel-prev]');
+    const nextButton = carousel.querySelector('[data-carousel-next]');
+    const pauseButton = carousel.querySelector('[data-carousel-pause]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const total = cards.length;
+    let current = 0;
+    let timer = null;
+    let manualPaused = false;
+    let hoverPaused = false;
+
+    const render = () => {
+      cards.forEach((card, index) => {
+        const offset = (index - current + total) % total;
+        const position = offset === 0 ? '0' : offset === 1 ? '1' : '2';
+        card.setAttribute('data-position', position);
+        const isCenter = position === '0';
+        if (isCenter) {
+          card.removeAttribute('aria-hidden');
+        } else {
+          card.setAttribute('aria-hidden', 'true');
+        }
+        card.querySelectorAll('a').forEach((link) => {
+          if (isCenter) {
+            link.removeAttribute('tabindex');
+          } else {
+            link.setAttribute('tabindex', '-1');
+          }
+        });
+      });
+      dots.forEach((dot, index) => {
+        dot.setAttribute('aria-current', index === current ? 'true' : 'false');
+      });
+      if (status) {
+        status.textContent = `0${current + 1} / 0${total}`;
+      }
+    };
+
+    const goTo = (index) => {
+      current = (index + total) % total;
+      render();
+    };
+
+    const stopAutoplay = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startAutoplay = () => {
+      if (reduceMotion || manualPaused || hoverPaused || timer) {
+        return;
+      }
+      timer = window.setInterval(() => {
+        goTo(current + 1);
+      }, 6000);
+    };
+
+    prevButton?.addEventListener('click', () => goTo(current - 1));
+    nextButton?.addEventListener('click', () => goTo(current + 1));
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => goTo(index));
+    });
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        if (index !== current) {
+          goTo(index);
+        }
+      });
+    });
+    stage?.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(current - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(current + 1);
+      }
+    });
+    pauseButton?.addEventListener('click', () => {
+      manualPaused = !manualPaused;
+      pauseButton.setAttribute('aria-pressed', String(manualPaused));
+      pauseButton.textContent = manualPaused ? 'Putar' : 'Jeda';
+      if (manualPaused) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+    carousel.addEventListener('mouseenter', () => {
+      hoverPaused = true;
+      stopAutoplay();
+    });
+    carousel.addEventListener('mouseleave', () => {
+      hoverPaused = false;
+      startAutoplay();
+    });
+    carousel.addEventListener('focusin', () => {
+      hoverPaused = true;
+      stopAutoplay();
+    });
+    carousel.addEventListener('focusout', () => {
+      hoverPaused = false;
+      startAutoplay();
+    });
+
+    render();
+    startAutoplay();
+  }
+</script>

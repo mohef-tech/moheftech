@@ -6,6 +6,7 @@ import { PAGE_META } from '../data/site-meta';
 import { SOLUTIONS } from '../data/solutions';
 import { SEGMENTS } from '../data/segments';
 import { PROCESS_STEPS } from '../data/process';
+import PortfolioCarousel from '../components/PortfolioCarousel.astro';
 
 const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
 ---
@@ -135,5 +136,19 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         ))}
       </ol>
     </div>
+  
+  <section class="portfolio-section" aria-labelledby="portofolio-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow-text">Portofolio</p>
+        <h2 id="portofolio-heading">Karya yang bisa dicek langsung.</h2>
+        <p class="section-note">
+          Geser kartu untuk melihat karya lainnya.
+        </p>
+      </div>
+
+      <PortfolioCarousel />
+    </div>
   </section>
+</section>
 </Layout>
