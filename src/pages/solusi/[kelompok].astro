@@ -1,0 +1,105 @@
+---
+import Layout from '../../components/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { SOLUTIONS, type SolutionGroup } from '../../data/solutions';
+
+export function getStaticPaths() {
+  return SOLUTIONS.map((solution) => ({
+    params: { kelompok: solution.slug },
+    props: { solution },
+  }));
+}
+
+interface Props {
+  solution: SolutionGroup;
+}
+
+const { solution } = Astro.props;
+const pageTitle = `${solution.name} | ${SITE_CONFIG.brandName} ${SITE_CONFIG.serviceRegion}`;
+const pageDescription = solution.shortSummary;
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  showClosingCta={true}
+  closingCtaContext={{ type: 'solution', solutionName: solution.name }}
+>
+  <section class="page-header">
+    <div class="container-prose">
+      <a href="/solusi" class="back-link" data-action>
+        <Icon name="arrow-left" size={16} />
+        <span>Semua Solusi</span>
+      </a>
+
+      <div class="page-header__stack">
+        <div class="detail-meta-row">
+          <span class="solution-num tabular-num">{solution.number}</span>
+          <span class="solution-model">{solution.modelLabel}</span>
+        </div>
+        <h1>{solution.benefitHeadline}</h1>
+        <p data-lead class="editorial-row__summary">{solution.introParagraph}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container-prose detail-stack">
+      <div>
+        <div class="section-head">
+          <h2>Ruang lingkup pekerjaan {solution.name}</h2>
+        </div>
+
+        <ul class="scope-list">
+          {solution.workScopes.map((scope) => (
+            <li class="scope-list__item">{scope}</li>
+          ))}
+        </ul>
+      </div>
+
+      {solution.boundaryRule && (
+        <div class="boundary-panel boundary-panel--accent-top">
+          <div class="boundary-panel__head">
+            <h2>{solution.boundaryRule.title}</h2>
+          </div>
+
+          <ul class="rule-list">
+            {solution.boundaryRule.points.map((rule) => (
+              <li class="rule-list__item">{rule}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {solution.collaborationNote && (
+        <div class="boundary-panel">
+          <div class="boundary-panel__head">
+            <h2>{solution.collaborationNote.heading}</h2>
+            <p class="section-note">{solution.collaborationNote.summary}</p>
+          </div>
+
+          <div class="collab-roles">
+            <div class="boundary-col">
+              <h3>Tanggung jawab Mohef Tech</h3>
+              <p class="editorial-row__summary">
+                {solution.collaborationNote.mohefResponsibility}
+              </p>
+            </div>
+
+            <div class="boundary-col">
+              <h3>Tanggung jawab mitra</h3>
+              <p class="editorial-row__summary">
+                {solution.collaborationNote.partnerResponsibility}
+              </p>
+            </div>
+          </div>
+
+          <p class="collab-attribution">
+            {solution.collaborationNote.attributionText}
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

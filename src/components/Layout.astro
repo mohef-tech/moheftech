@@ -1,0 +1,50 @@
+---
+import '../styles/pages.css';
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import type { WhatsAppContext } from '../config/site';
+import Header from './Header.astro';
+import ClosingCtaBand from './ClosingCtaBand.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  showClosingCta?: boolean;
+  closingCtaContext?: WhatsAppContext;
+}
+
+const {
+  title,
+  description,
+  showClosingCta = false,
+  closingCtaContext = { type: 'general' },
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+    <Header currentPath={currentPath} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    {showClosingCta && <ClosingCtaBand whatsappContext={closingCtaContext} />}
+    <Footer />
+  </body>
+</html>

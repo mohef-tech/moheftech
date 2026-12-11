@@ -1,0 +1,111 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { PAGE_META } from '../data/site-meta';
+import { getCatalogGroups } from '../data/catalog';
+
+const catalogGroups = getCatalogGroups();
+---
+
+<Layout
+  title={PAGE_META.catalog.title}
+  description={PAGE_META.catalog.description}
+  showClosingCta={true}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header__stack">
+        <p class="eyebrow-text">Katalog · {SITE_CONFIG.serviceRegion}</p>
+        <h1>Indeks referensi solusi dan perangkat</h1>
+        <p data-lead class="editorial-row__summary">
+          Halaman ini disusun sebagai indeks referensi ringkas yang terpisah dari profil utama, tanpa daftar harga maupun keranjang belanja. Rincian kebutuhan dan penyesuaian dibahas langsung melalui WhatsApp.
+        </p>
+
+        <nav class="catalog-jump-nav" aria-label="Lompat ke kelompok solusi">
+          {catalogGroups.map((group) => (
+            <a href={`#${group.slug}`} class="catalog-jump-link" data-action>
+              <span class="solution-num tabular-num">{group.number}</span>
+              <span>{group.name}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container catalog-groups">
+      {catalogGroups.map((group) => {
+        const groupWhatsAppUrl = buildWhatsAppUrl({
+          type: 'solution',
+          solutionName: group.name,
+        });
+
+        return (
+          <section
+            id={group.slug}
+            class="catalog-group"
+            aria-labelledby={`heading-${group.slug}`}
+          >
+            <div class="catalog-group__head">
+              <div class="detail-meta-row">
+                <span class="solution-num tabular-num">{group.number}</span>
+                <span class="solution-model">{group.modelLabel}</span>
+              </div>
+              <h2 id={`heading-${group.slug}`}>{group.name}</h2>
+            </div>
+
+            {group.items.length === 0 ? (
+              <div class="catalog-empty">
+                <p class="catalog-empty__text">
+                  Daftar contoh item untuk kelompok {group.name} sedang disiapkan sebelum dipublikasikan pada indeks ini. Anda tetap dapat menanyakan kebutuhan {group.name} secara langsung melalui WhatsApp.
+                </p>
+                <a
+                  href={groupWhatsAppUrl}
+                  class="inline-action-link"
+                  data-action
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Konsultasi Gratis untuk {group.name}</span>
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </div>
+            ) : (
+              <ul class="catalog-item-list">
+                {group.items.map((item) => {
+                  const itemWhatsAppUrl = buildWhatsAppUrl({
+                    type: 'catalog',
+                    itemName: item.name,
+                  });
+
+                  return (
+                    <li class="catalog-item-row">
+                      <div class="catalog-item-row__body">
+                        <h3>{item.name}</h3>
+                        <p class="editorial-row__summary">{item.summary}</p>
+                      </div>
+                      <div>
+                        <a
+                          href={itemWhatsAppUrl}
+                          class="inline-action-link"
+                          data-action
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Konsultasi Gratis</span>
+                          <Icon name="arrow-up-right" size={16} />
+                        </a>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </section>
+</Layout>

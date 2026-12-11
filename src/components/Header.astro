@@ -1,0 +1,190 @@
+---
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { PRIMARY_NAV_ITEMS } from '../data/site-meta';
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function normalizePath(path: string): string {
+  if (path === '/') return '/';
+  return path.replace(/\/+$/, '');
+}
+
+const normalizedCurrent = normalizePath(currentPath);
+
+function isActiveNav(href: string): boolean {
+  const normalizedHref = normalizePath(href);
+  if (normalizedHref === '/solusi') {
+    return (
+      normalizedCurrent === '/solusi' ||
+      normalizedCurrent.startsWith('/solusi/')
+    );
+  }
+  return normalizedCurrent === normalizedHref;
+}
+
+const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a
+      href="/"
+      class="header-logo"
+      aria-label={SITE_CONFIG.headerAriaLabel}
+      aria-current={normalizedCurrent === '/' ? 'page' : undefined}
+    >
+      <BrandLogo variant="light" markHeight={28} markClass="header-mark" />
+    </a>
+
+    <div class="site-header__desktop">
+      <nav aria-label="Navigasi utama">
+        <ul class="header-nav-list">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const active = isActiveNav(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class="header-nav-link"
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <a
+        href={generalWhatsAppUrl}
+        class="btn-cta btn-cta--compact"
+        data-cta
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Konsultasi Gratis</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="header-menu-btn"
+      id="mobile-menu-trigger"
+      aria-haspopup="dialog"
+      aria-controls="mobile-nav-dialog"
+      aria-expanded="false"
+    >
+      <Icon name="menu" size={18} />
+      <span>Menu</span>
+    </button>
+  </div>
+</header>
+
+<dialog
+  id="mobile-nav-dialog"
+  class="mobile-drawer"
+  aria-label="Menu navigasi utama"
+>
+  <div class="mobile-drawer__panel">
+    <div class="mobile-drawer__top">
+      <a
+        href="/"
+        class="header-logo"
+        aria-label={SITE_CONFIG.headerAriaLabel}
+        aria-current={normalizedCurrent === '/' ? 'page' : undefined}
+      >
+        <BrandLogo variant="light" markHeight={24} markClass="header-mark" />
+      </a>
+
+      <button
+        type="button"
+        class="header-menu-btn"
+        id="mobile-menu-close"
+        autofocus
+      >
+        <Icon name="close" size={18} />
+        <span>Tutup</span>
+      </button>
+    </div>
+
+    <nav aria-label="Navigasi seluler" class="mobile-drawer__nav">
+      <ul class="mobile-drawer__list">
+        {PRIMARY_NAV_ITEMS.map((item) => {
+          const active = isActiveNav(item.href);
+          return (
+            <li class="mobile-drawer__item">
+              <a
+                href={item.href}
+                class="mobile-drawer__link"
+                aria-current={active ? 'page' : undefined}
+              >
+                <span>{item.label}</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <a
+        href={generalWhatsAppUrl}
+        class="btn-cta btn-cta--full"
+        data-cta
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Konsultasi Gratis</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const trigger = document.getElementById('mobile-menu-trigger');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const dialog = document.getElementById('mobile-nav-dialog');
+
+  if (
+    trigger instanceof HTMLButtonElement &&
+    closeBtn instanceof HTMLButtonElement &&
+    dialog instanceof HTMLDialogElement
+  ) {
+    const openDrawer = () => {
+      if (!dialog.open) {
+        dialog.showModal();
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    const closeDrawer = () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+
+    trigger.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        closeDrawer();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    });
+  }
+</script>

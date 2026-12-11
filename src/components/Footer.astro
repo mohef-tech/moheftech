@@ -1,0 +1,73 @@
+---
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { FOOTER_SITEMAP_ITEMS } from '../data/site-meta';
+import { SOLUTIONS } from '../data/solutions';
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+
+const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
+---
+
+<footer class="site-footer" data-surface="dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a
+        href="/"
+        class="footer-logo"
+        aria-label={SITE_CONFIG.headerAriaLabel}
+      >
+        <BrandLogo variant="dark" markHeight={28} />
+      </a>
+      <p class="site-footer__summary">
+        Penyedia layanan IT B2B untuk perawatan sistem berjalan, pembangunan software dan integrasi AI, serta proyek infrastruktur dan perangkat.
+      </p>
+      <p class="site-footer__region">
+        Wilayah layanan tahap awal: {SITE_CONFIG.serviceRegion}
+      </p>
+    </div>
+
+    <div class="site-footer__group">
+      <p class="site-footer__label">Peta situs</p>
+      <ul class="site-footer__list">
+        {FOOTER_SITEMAP_ITEMS.map((item) => (
+          <li>
+            <a href={item.href} class="site-footer__link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="site-footer__group">
+      <p class="site-footer__label">Kelompok solusi &amp; kontak</p>
+      <ul class="site-footer__list">
+        {SOLUTIONS.map((solution) => (
+          <li>
+            <a href={solution.href} class="site-footer__link">
+              {solution.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={generalWhatsAppUrl}
+            class="site-footer__wa-link"
+            data-action
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Konsultasi Gratis (WhatsApp)</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p class="site-footer__meta">
+      {SITE_CONFIG.brandName} · {SITE_CONFIG.serviceRegion}
+    </p>
+  </div>
+</footer>

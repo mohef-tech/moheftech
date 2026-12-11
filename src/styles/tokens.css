@@ -32,6 +32,7 @@
     --focus-ring-light: var(--brand-blue-600);
 
     /* 2.2 Lapisan Semantic — Konteks Section Gelap (#0A2A35) */
+    --bg-dark: var(--brand-navy-900);
     --text-on-dark-primary: var(--neutral-0);
     --text-on-dark-secondary: var(--ink-dark-secondary);
     --text-on-dark-muted: var(--ink-dark-muted);

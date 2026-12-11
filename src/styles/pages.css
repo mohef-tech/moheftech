@@ -1,0 +1,669 @@
+/* ==========================================================================
+   Section & Header Halaman Umum
+   ========================================================================== */
+
+.page-section {
+    background-color: var(--neutral-0);
+    padding-block: var(--space-16);
+}
+
+.page-section--tint {
+    background-color: var(--neutral-50);
+}
+
+@media (min-width: 48rem) {
+    .page-section {
+        padding-block: var(--space-20);
+    }
+}
+
+@media (min-width: 64rem) {
+    .page-section {
+        padding-block: var(--space-24);
+    }
+}
+
+.page-header {
+    background-color: var(--neutral-0);
+    padding-block-start: var(--space-12);
+    padding-block-end: var(--space-12);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 64rem) {
+    .page-header {
+        padding-block-start: var(--space-16);
+        padding-block-end: var(--space-16);
+    }
+}
+
+.page-header__stack,
+.section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.section-head {
+    margin-block-end: var(--space-8);
+}
+
+@media (min-width: 64rem) {
+    .section-head {
+        margin-block-end: var(--space-12);
+    }
+}
+
+.eyebrow-text {
+    color: var(--text-secondary);
+    font-size: var(--text-meta);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-meta);
+}
+
+.section-note {
+    color: var(--text-secondary);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+}
+
+/* ==========================================================================
+   Hero Beranda (/)
+   ========================================================================== */
+
+.hero-section {
+    background-color: var(--neutral-0);
+    padding-block-start: var(--space-12);
+    padding-block-end: var(--space-16);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+    .hero-section {
+        padding-block-start: var(--space-16);
+        padding-block-end: var(--space-20);
+    }
+}
+
+@media (min-width: 64rem) {
+    .hero-section {
+        padding-block-start: var(--space-20);
+        padding-block-end: var(--space-24);
+    }
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    max-inline-size: 48rem;
+}
+
+.hero-action {
+    inline-size: 100%;
+    padding-block-start: var(--space-2);
+}
+
+.hero-action .btn-cta {
+    inline-size: 100%;
+}
+
+@media (min-width: 48rem) {
+    .hero-action {
+        inline-size: auto;
+    }
+
+    .hero-action .btn-cta {
+        inline-size: auto;
+    }
+}
+
+/* ==========================================================================
+   Daftar Baris Editorial (Indeks 3 Solusi di Beranda & /solusi)
+   ========================================================================== */
+
+.editorial-list {
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.editorial-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+    .editorial-row {
+        grid-template-columns: 4rem minmax(0, 1fr) auto;
+        align-items: start;
+        gap: var(--space-6);
+        padding-block: var(--space-8);
+    }
+}
+
+.editorial-row__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+    .editorial-row__head {
+        display: contents;
+    }
+}
+
+.solution-num {
+    color: var(--accent);
+    font-size: var(--text-num);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-num);
+    letter-spacing: var(--tracking-num);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+    .solution-num {
+        padding-block-start: 0.25rem;
+    }
+}
+
+.editorial-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+}
+
+.solution-model {
+    color: var(--text-secondary);
+    font-size: var(--text-meta);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-meta);
+}
+
+.editorial-row__summary {
+    color: var(--text-secondary);
+}
+
+.editorial-row__boundary {
+    color: var(--text-primary);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+    padding-block-start: var(--space-1);
+}
+
+.editorial-row__action {
+    padding-block-start: var(--space-1);
+}
+
+@media (min-width: 48rem) {
+    .editorial-row__action {
+        padding-block-start: 0;
+    }
+}
+
+.inline-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    color: var(--link-default);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-ui);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    transition: color var(--motion-duration) var(--motion-ease);
+}
+
+.inline-action-link:hover {
+    color: var(--link-hover);
+}
+
+.inline-action-link svg {
+    flex-shrink: 0;
+    transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.inline-action-link:hover svg {
+    transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Bukti Kerja (Daftar Datar 5 Nama Segmen v1)
+   ========================================================================== */
+
+.segment-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 30rem) {
+    .segment-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .segment-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-block-end: 1px solid var(--border-subtle);
+    }
+}
+
+.segment-item {
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: var(--text-h3);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-h3);
+}
+
+@media (min-width: 64rem) {
+    .segment-item {
+        padding-block: var(--space-6);
+        padding-inline-end: var(--space-4);
+        border-block-end: 0;
+    }
+
+    .segment-item+.segment-item {
+        padding-inline-start: var(--space-6);
+        border-inline-start: 1px solid var(--border-subtle);
+    }
+}
+
+/* ==========================================================================
+   Proses Kerja 3 Tahap (Tanpa Nomor Kode 01-03)
+   ========================================================================== */
+
+.process-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+    .process-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+}
+
+.process-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-inline-start: var(--space-6);
+    border-inline-start: 1px solid var(--border-subtle);
+}
+
+.process-step::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -0.28125rem;
+    inset-block-start: 0.45rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-tag);
+    background-color: var(--accent);
+}
+
+@media (min-width: 48rem) {
+    .process-step {
+        padding-inline-start: 0;
+        padding-block-start: var(--space-6);
+        border-inline-start: 0;
+        border-block-start: 2px solid var(--border-subtle);
+    }
+
+    .process-step::before {
+        display: none;
+    }
+
+    .process-step:first-child::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: -2px;
+        inline-size: 2rem;
+        block-size: 2px;
+        background-color: var(--accent);
+    }
+}
+
+.process-step__desc {
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Panel Batas Layanan & Kolaborasi (/solusi & /solusi/[kelompok])
+   ========================================================================== */
+
+.boundary-panel {
+    padding: var(--space-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background-color: var(--neutral-50);
+}
+
+@media (min-width: 48rem) {
+    .boundary-panel {
+        padding: var(--space-8);
+    }
+}
+
+.boundary-panel--accent-top {
+    border-block-start: 3px solid var(--brand-navy-900);
+}
+
+.boundary-panel__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+}
+
+.boundary-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+    .boundary-compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+}
+
+.boundary-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+}
+
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.rule-list__item {
+    position: relative;
+    padding-inline-start: var(--space-4);
+    color: var(--text-secondary);
+}
+
+.rule-list__item::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.65em;
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: var(--radius-tag);
+    background-color: var(--accent);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    margin-block-end: var(--space-4);
+    color: var(--link-default);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+}
+
+.back-link:hover {
+    color: var(--link-hover);
+}
+
+.detail-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.detail-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.scope-list {
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.scope-list__item {
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.collab-roles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+    .collab-roles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}
+
+.collab-attribution {
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: var(--text-meta);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ==========================================================================
+   Katalog Solusi & Perangkat (/katalog)
+   ========================================================================== */
+
+.catalog-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block-start: var(--space-4);
+}
+
+.catalog-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background-color: var(--neutral-50);
+    color: var(--text-primary);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-ui);
+    text-decoration: none;
+    transition:
+        background-color var(--motion-duration) var(--motion-ease),
+        border-color var(--motion-duration) var(--motion-ease),
+        color var(--motion-duration) var(--motion-ease);
+}
+
+.catalog-jump-link:hover {
+    background-color: var(--neutral-100);
+    border-color: var(--text-primary);
+}
+
+.catalog-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.catalog-group {
+    scroll-margin-top: calc(4rem + var(--space-8));
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 64rem) {
+    .catalog-group {
+        scroll-margin-top: calc(4.5rem + var(--space-8));
+    }
+}
+
+.catalog-group__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: var(--space-6);
+}
+
+.catalog-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background-color: var(--neutral-50);
+}
+
+.catalog-empty__text {
+    color: var(--text-secondary);
+}
+
+.catalog-item-list {
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.catalog-item-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 48rem) {
+    .catalog-item-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-6);
+    }
+}
+
+.catalog-item-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Halaman Prosa (/tentang, /kontak, 404)
+   ========================================================================== */
+
+.prose-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+}
+
+.prose-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.prose-paragraphs p {
+    color: var(--text-secondary);
+}
+
+.prep-list {
+    inline-size: 100%;
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.prep-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+.prep-item__detail {
+    color: var(--text-secondary);
+}
+
+.contact-action-wrap {
+    inline-size: 100%;
+    padding-block-start: var(--space-2);
+}
+
+.contact-action-wrap .btn-cta {
+    inline-size: 100%;
+}
+
+@media (min-width: 48rem) {
+    .contact-action-wrap {
+        inline-size: auto;
+    }
+
+    .contact-action-wrap .btn-cta {
+        inline-size: auto;
+    }
+}
+
+.not-found-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    inline-size: 100%;
+    padding-block-start: var(--space-2);
+}
+
+.not-found-actions .btn-cta {
+    inline-size: 100%;
+}
+
+@media (min-width: 48rem) {
+    .not-found-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-6);
+        inline-size: auto;
+    }
+
+    .not-found-actions .btn-cta {
+        inline-size: auto;
+    }
+}

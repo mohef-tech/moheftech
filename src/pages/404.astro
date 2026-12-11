@@ -1,0 +1,42 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { buildWhatsAppUrl } from '../config/site';
+import { PAGE_META } from '../data/site-meta';
+
+const notFoundWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
+---
+
+<Layout
+  title={PAGE_META.notFound.title}
+  description={PAGE_META.notFound.description}
+  showClosingCta={false}
+>
+  <section class="page-section">
+    <div class="container-prose prose-stack">
+      <p class="eyebrow-text">Kesalahan 404 · Halaman tidak ditemukan</p>
+      <h1>Halaman yang Anda tuju tidak tersedia</h1>
+      <p data-lead class="editorial-row__summary">
+        Tautan yang Anda buka mungkin sudah dipindahkan atau alamatnya tidak sesuai. Anda dapat kembali ke beranda atau langsung memulai konsultasi melalui WhatsApp.
+      </p>
+
+      <div class="not-found-actions">
+        <a
+          href={notFoundWhatsAppUrl}
+          class="btn-cta"
+          data-cta
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Konsultasi Gratis</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+
+        <a href="/" class="inline-action-link" data-action>
+          <Icon name="arrow-left" size={16} />
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,44 @@
+---
+import {
+  SITE_CONFIG,
+  buildWhatsAppUrl,
+  type WhatsAppContext,
+} from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  whatsappContext?: WhatsAppContext;
+}
+
+const {
+  heading = `Siap membahas kebutuhan IT instansi atau usaha Anda di ${SITE_CONFIG.serviceRegion}?`,
+  description = 'Sampaikan masalah yang dihadapi, sistem atau perangkat yang sudah ada, dan perkiraan jumlah pengguna melalui WhatsApp.',
+  whatsappContext = { type: 'general' },
+} = Astro.props;
+
+const whatsappUrl = buildWhatsAppUrl(whatsappContext);
+---
+
+<section class="closing-cta-band" data-surface="dark">
+  <div class="container closing-cta-band__inner">
+    <div class="closing-cta-band__copy">
+      <h2 class="closing-cta-band__heading">{heading}</h2>
+      <p class="closing-cta-band__text">{description}</p>
+    </div>
+
+    <div class="closing-cta-band__action">
+      <a
+        href={whatsappUrl}
+        class="btn-cta btn-cta--on-dark"
+        data-cta
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Konsultasi Gratis</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </div>
+  </div>
+</section>

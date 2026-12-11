@@ -1,0 +1,54 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { buildWhatsAppUrl } from '../config/site';
+import { PAGE_META, CONTACT_CONTENT } from '../data/site-meta';
+
+const contactWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
+---
+
+<Layout
+  title={PAGE_META.contact.title}
+  description={PAGE_META.contact.description}
+  showClosingCta={false}
+>
+  <section class="page-header">
+    <div class="container-prose">
+      <div class="page-header__stack">
+        <p class="eyebrow-text">{CONTACT_CONTENT.eyebrow}</p>
+        <h1>{CONTACT_CONTENT.headline}</h1>
+        <p data-lead class="editorial-row__summary">{CONTACT_CONTENT.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="persiapan-kontak-heading">
+    <div class="container-prose prose-stack">
+      <div class="section-head">
+        <h2 id="persiapan-kontak-heading">{CONTACT_CONTENT.preparationHeading}</h2>
+      </div>
+
+      <ol class="prep-list">
+        {CONTACT_CONTENT.preparationItems.map((item) => (
+          <li class="prep-item">
+            <h3>{item.title}</h3>
+            <p class="prep-item__detail">{item.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="contact-action-wrap">
+        <a
+          href={contactWhatsAppUrl}
+          class="btn-cta"
+          data-cta
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Konsultasi Gratis</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

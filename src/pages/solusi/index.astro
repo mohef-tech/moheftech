@@ -1,0 +1,81 @@
+---
+import Layout from '../../components/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { PAGE_META } from '../../data/site-meta';
+import { SOLUTIONS, SOLUTION_BOUNDARY_SUMMARY } from '../../data/solutions';
+---
+
+<Layout
+  title={PAGE_META.solutions.title}
+  description={PAGE_META.solutions.description}
+  showClosingCta={true}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header__stack">
+        <p class="eyebrow-text">Solusi IT B2B · {SITE_CONFIG.serviceRegion}</p>
+        <h1>Tiga kelompok solusi yang dipisahkan batas layanannya</h1>
+        <p data-lead class="editorial-row__summary">
+          Pilih jalur yang sesuai dengan kondisi sistem di instansi atau usaha Anda saat ini, baik merawat perangkat yang sudah aktif, membangun aplikasi, maupun menyiapkan perangkat baru.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="daftar-solusi-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="daftar-solusi-heading">Kelompok layanan Mohef Tech</h2>
+      </div>
+
+      <ul class="editorial-list">
+        {SOLUTIONS.map((solution) => (
+          <li class="editorial-row">
+            <div class="editorial-row__head">
+              <span class="solution-num tabular-num">{solution.number}</span>
+              <h3>{solution.name}</h3>
+            </div>
+            <div class="editorial-row__body">
+              <p class="solution-model">{solution.modelLabel}</p>
+              <p class="editorial-row__summary">{solution.shortSummary}</p>
+            </div>
+            <div class="editorial-row__action">
+              <a href={solution.href} class="inline-action-link" data-action>
+                <span>Lihat rincian</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section page-section--tint" aria-labelledby="batas-layanan-heading">
+    <div class="container">
+      <div class="boundary-panel">
+        <div class="boundary-panel__head">
+          <h2 id="batas-layanan-heading">{SOLUTION_BOUNDARY_SUMMARY.heading}</h2>
+          <p class="section-note">{SOLUTION_BOUNDARY_SUMMARY.description}</p>
+        </div>
+
+        <div class="boundary-compare-grid">
+          <div class="boundary-col">
+            <h3>{SOLUTION_BOUNDARY_SUMMARY.managedItTitle}</h3>
+            <p class="editorial-row__summary">
+              {SOLUTION_BOUNDARY_SUMMARY.managedItScope}
+            </p>
+          </div>
+
+          <div class="boundary-col">
+            <h3>{SOLUTION_BOUNDARY_SUMMARY.infrastructureTitle}</h3>
+            <p class="editorial-row__summary">
+              {SOLUTION_BOUNDARY_SUMMARY.infrastructureScope}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

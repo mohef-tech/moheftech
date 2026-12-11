@@ -1,0 +1,114 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
+import { PAGE_META } from '../data/site-meta';
+import { SOLUTIONS } from '../data/solutions';
+import { SEGMENTS } from '../data/segments';
+import { PROCESS_STEPS } from '../data/process';
+
+const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
+---
+
+<Layout
+  title={PAGE_META.home.title}
+  description={PAGE_META.home.description}
+  showClosingCta={true}
+>
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="eyebrow-text">
+          Layanan IT B2B · {SITE_CONFIG.serviceRegion}
+        </p>
+        <h1 data-hero>
+          Mitra IT B2B untuk merawat sistem berjalan, membangun software, dan menyiapkan infrastruktur kerja
+        </h1>
+        <p data-lead class="editorial-row__summary">
+          Mohef Tech membantu instansi dan pelaku usaha di {SITE_CONFIG.serviceRegion} menangani perawatan perangkat aktif, pengembangan aplikasi bisnis, hingga pemasangan jaringan dan ruang kerja.
+        </p>
+        <div class="hero-action">
+          <a
+            href={heroWhatsAppUrl}
+            class="btn-cta"
+            data-cta
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Konsultasi Gratis</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="solusi-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="solusi-heading">Pilih jalur solusi sesuai kebutuhan kerja Anda</h2>
+        <p class="section-note">
+          Kelompok 01 merawat sistem yang sudah berjalan, sedangkan kelompok 03 menangani proyek pengadaan dan pemasangan perangkat baru.
+        </p>
+      </div>
+
+      <ul class="editorial-list">
+        {SOLUTIONS.map((solution) => (
+          <li class="editorial-row">
+            <div class="editorial-row__head">
+              <span class="solution-num tabular-num">{solution.number}</span>
+              <h3>{solution.name}</h3>
+            </div>
+            <div class="editorial-row__body">
+              <p class="editorial-row__summary">{solution.shortSummary}</p>
+              <p class="editorial-row__boundary">{solution.boundaryNote}</p>
+            </div>
+            <div class="editorial-row__action">
+              <a href={solution.href} class="inline-action-link" data-action>
+                <span>Lihat rincian</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section page-section--tint" aria-labelledby="segmen-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="segmen-heading">Segmen yang dilayani pada tahap awal</h2>
+        <p class="section-note">
+          Cakupan layanan B2B Mohef Tech di {SITE_CONFIG.serviceRegion} difokuskan pada lima bidang instansi dan usaha berikut.
+        </p>
+      </div>
+
+      <ul class="segment-list">
+        {SEGMENTS.map((segment) => (
+          <li class="segment-item">{segment.name}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="proses-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="proses-heading">Cara kerja dalam tiga tahap</h2>
+        <p class="section-note">
+          Setiap pekerjaan dimulai dari pembicaraan masalah awal hingga serah terima hasil yang jelas.
+        </p>
+      </div>
+
+      <ol class="process-list">
+        {PROCESS_STEPS.map((step) => (
+          <li class="process-step">
+            <h3>{step.title}</h3>
+            <p class="process-step__desc">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>
