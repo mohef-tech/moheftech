@@ -3,7 +3,7 @@ import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
 import { PAGE_META } from '../data/site-meta';
-import SolutionDeck from '../components/SolutionDeck.astro';
+import { SOLUTIONS } from '../data/solutions';
 import { SEGMENTS } from '../data/segments';
 import { PROCESS_STEPS } from '../data/process';
 
@@ -53,7 +53,35 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         </p>
       </div>
 
-      <SolutionDeck />
+      <ul class="solution-columns reveal">
+        {SOLUTIONS.map((solution) => (
+          <li class="solution-column">
+            <p class="solution-column__head">
+              <span class="solution-column__number tabular-num">{solution.number}</span>
+              <span class="solution-column__name">{solution.name}</span>
+            </p>
+            <h3>{solution.benefitHeadline}</h3>
+            <p class="solution-column__summary">{solution.shortSummary}</p>
+            <p class="solution-column__boundary">{solution.boundaryNote}</p>
+            <div class="solution-column__actions">
+              <a
+                href={buildWhatsAppUrl({ type: 'solution', solutionName: solution.name })}
+                class="btn-cta btn-cta--compact"
+                data-cta
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Konsultasi Gratis</span>
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+              <a href={solution.href} class="inline-action-link" data-action>
+                <span>Lihat rincian</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
