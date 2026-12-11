@@ -17,7 +17,7 @@ const catalogGroups = getCatalogGroups();
     <div class="container">
       <div class="page-header__stack">
         <p class="eyebrow-text">Katalog · {SITE_CONFIG.serviceRegion}</p>
-        <h1>Indeks referensi solusi dan perangkat</h1>
+        <h1 data-split-words>Indeks referensi solusi dan perangkat</h1>
         <p data-lead class="editorial-row__summary">
           Halaman ini disusun sebagai indeks referensi ringkas yang terpisah dari profil utama, tanpa daftar harga maupun keranjang belanja. Rincian kebutuhan dan penyesuaian dibahas langsung melalui WhatsApp.
         </p>
@@ -53,7 +53,7 @@ const catalogGroups = getCatalogGroups();
                 <span class="solution-num tabular-num">{group.number}</span>
                 <span class="solution-model">{group.modelLabel}</span>
               </div>
-              <h2 id={`heading-${group.slug}`}>{group.name}</h2>
+              <h2 id={`heading-${group.slug}`} data-split-words>{group.name}</h2>
             </div>
 
             {group.items.length === 0 ? (

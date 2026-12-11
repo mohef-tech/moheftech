@@ -1209,3 +1209,29 @@ html[data-reveal-ready] .reveal.is-visible {
     display: inline-block;
     will-change: transform;
 }
+
+/* ==========================================================================
+   Gerak Global (11 Des 2026)
+   Halaman masuk halus saat pindah menu. Situs ini MPA (reload penuh),
+   jadi ini melunakkan potongan antar-halaman; transisi antar-halaman
+   penuh (View Transitions) adalah langkah terpisah. Nonaktif bila
+   pengguna meminta reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

@@ -63,10 +63,26 @@ const currentPath = Astro.url.pathname;
 
       if (!reduceMotion) {
         document.querySelectorAll('[data-split-words]').forEach((heading) => {
-          const words = Array.from(heading.querySelectorAll('.word'));
-          if (words.length === 0) {
+          const text = (heading.textContent ?? '').trim();
+          if (text.length === 0) {
             return;
           }
+
+          heading.textContent = '';
+          const words: HTMLSpanElement[] = [];
+          text.split(/\s+/).forEach((word, index, all) => {
+            const mask = document.createElement('span');
+            mask.className = 'word-mask';
+            const inner = document.createElement('span');
+            inner.className = 'word';
+            inner.textContent = word;
+            mask.appendChild(inner);
+            heading.appendChild(mask);
+            words.push(inner);
+            if (index < all.length - 1) {
+              heading.appendChild(document.createTextNode(' '));
+            }
+          });
 
           animate(words, { y: '110%' }, { duration: 0 });
 

@@ -38,7 +38,7 @@ const pageDescription = solution.shortSummary;
           <span class="solution-num tabular-num">{solution.number}</span>
           <span class="solution-model">{solution.modelLabel}</span>
         </div>
-        <h1>{solution.benefitHeadline}</h1>
+        <h1 data-split-words>{solution.benefitHeadline}</h1>
         <p data-lead class="editorial-row__summary">{solution.introParagraph}</p>
       </div>
     </div>
@@ -48,7 +48,7 @@ const pageDescription = solution.shortSummary;
     <div class="container-prose detail-stack">
       <div>
         <div class="section-head">
-          <h2>Ruang lingkup pekerjaan {solution.name}</h2>
+          <h2 data-split-words>Ruang lingkup pekerjaan {solution.name}</h2>
         </div>
 
         <ul class="scope-list">
@@ -61,7 +61,7 @@ const pageDescription = solution.shortSummary;
       {solution.boundaryRule && (
         <div class="boundary-panel boundary-panel--accent-top">
           <div class="boundary-panel__head">
-            <h2>{solution.boundaryRule.title}</h2>
+            <h2 data-split-words>{solution.boundaryRule.title}</h2>
           </div>
 
           <ul class="rule-list">
@@ -75,7 +75,7 @@ const pageDescription = solution.shortSummary;
       {solution.collaborationNote && (
         <div class="boundary-panel">
           <div class="boundary-panel__head">
-            <h2>{solution.collaborationNote.heading}</h2>
+            <h2 data-split-words>{solution.collaborationNote.heading}</h2>
             <p class="section-note">{solution.collaborationNote.summary}</p>
           </div>
 

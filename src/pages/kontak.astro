@@ -16,7 +16,7 @@ const contactWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
     <div class="container-prose">
       <div class="page-header__stack">
         <p class="eyebrow-text">{CONTACT_CONTENT.eyebrow}</p>
-        <h1>{CONTACT_CONTENT.headline}</h1>
+        <h1 data-split-words>{CONTACT_CONTENT.headline}</h1>
         <p data-lead class="editorial-row__summary">{CONTACT_CONTENT.intro}</p>
       </div>
     </div>
@@ -25,7 +25,7 @@ const contactWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
   <section class="page-section" aria-labelledby="persiapan-kontak-heading">
     <div class="container-prose prose-stack">
       <div class="section-head">
-        <h2 id="persiapan-kontak-heading">{CONTACT_CONTENT.preparationHeading}</h2>
+        <h2 id="persiapan-kontak-heading" data-split-words>{CONTACT_CONTENT.preparationHeading}</h2>
       </div>
 
       <ol class="prep-list">
