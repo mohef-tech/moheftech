@@ -122,11 +122,15 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         </p>
       </div>
 
-      <ol class="process-list">
+      <ol class="process-rows">
         {PROCESS_STEPS.map((step, index) => (
-          <li class="process-step reveal" style={`--reveal-delay: ${index * 80}ms`}>
+          <li class="process-row reveal" style={`--reveal-delay: ${index * 80}ms`}>
+            <div class="process-row__side">
+              <p class="process-row__number tabular-num">{`0${step.stepOrder}`}</p>
+              <Icon name={step.icon} size={40} />
+            </div>
             <h3>{step.title}</h3>
-            <p class="process-step__desc">{step.description}</p>
+            <p class="process-row__desc">{step.description}</p>
           </li>
         ))}
       </ol>

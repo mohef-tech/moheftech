@@ -280,68 +280,109 @@
 }
 
 /* ==========================================================================
-   Proses Kerja 3 Tahap (Tanpa Nomor Kode 01-03)
+   Proses Kerja 3 Tahap — Baris Vertikal Berikon (Perintah 11 Des 2026,
+   ala Elevo "Five Things. One Continuous Journey.": nomor + ikon garis di
+   kiri, judul besar di tengah, uraian di kanan, garis aksen saat disorot)
    ========================================================================== */
 
-.process-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+.process-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--border-subtle);
 }
 
-@media (min-width: 48rem) {
-    .process-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-8);
-    }
-}
-
-.process-step {
+.process-row {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding-inline-start: var(--space-6);
-    border-inline-start: 1px solid var(--border-subtle);
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+    border-block-end: 1px solid var(--border-subtle);
 }
 
-.process-step::before {
+.process-row::after {
     content: '';
     position: absolute;
-    inset-inline-start: -0.28125rem;
-    inset-block-start: 0.45rem;
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
-    border-radius: var(--radius-tag);
-    background-color: var(--accent);
+    inset-inline-start: 0;
+    inset-block-end: -1px;
+    inline-size: 100%;
+    block-size: 2px;
+    background-color: var(--brand-blue-600);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 350ms var(--motion-ease);
+}
+
+.process-row:hover::after,
+.process-row:focus-within::after {
+    transform: scaleX(1);
+}
+
+.process-row__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.process-row__number {
+    margin: 0;
+    color: var(--brand-blue-600);
+    font-size: var(--text-num);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-num);
+    line-height: var(--leading-num);
+}
+
+.process-row__side svg {
+    color: var(--text-secondary);
+    transition: color 350ms var(--motion-ease);
+}
+
+.process-row:hover .process-row__side svg,
+.process-row:focus-within .process-row__side svg {
+    color: var(--brand-blue-600);
+}
+
+.process-row h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+    line-height: var(--leading-h2);
+}
+
+.process-row__desc {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-body);
 }
 
 @media (min-width: 48rem) {
-    .process-step {
-        padding-inline-start: 0;
-        padding-block-start: var(--space-6);
-        border-inline-start: 0;
-        border-block-start: 2px solid var(--border-subtle);
+    .process-row {
+        grid-template-columns: 9rem minmax(0, 1fr);
+        column-gap: var(--space-8);
     }
 
-    .process-step::before {
-        display: none;
-    }
-
-    .process-step:first-child::after {
-        content: '';
-        position: absolute;
-        inset-inline-start: 0;
-        inset-block-start: -2px;
-        inline-size: 2rem;
-        block-size: 2px;
-        background-color: var(--accent);
+    .process-row__side {
+        grid-row: span 2;
     }
 }
 
-.process-step__desc {
-    color: var(--text-secondary);
+@media (min-width: 64rem) {
+    .process-row {
+        grid-template-columns: 10rem minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .process-row__side {
+        grid-row: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .process-row::after,
+    .process-row__side svg {
+        transition: none;
+    }
 }
 
 /* ==========================================================================
