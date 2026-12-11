@@ -734,11 +734,11 @@ html[data-reveal-ready] .reveal.is-visible {
    ========================================================================== */
 
 .solution-columns {
+    display: grid;
+    gap: var(--space-4);
     margin-block-start: var(--space-8);
     padding: 0;
     list-style: none;
-    border-block-start: 1px solid var(--border-subtle);
-    border-block-end: 1px solid var(--border-subtle);
 }
 
 .solution-column {
@@ -746,10 +746,7 @@ html[data-reveal-ready] .reveal.is-visible {
     isolation: isolate;
     overflow: hidden;
     padding: var(--space-8) var(--space-6);
-}
-
-.solution-column + .solution-column {
-    border-block-start: 1px solid var(--border-subtle);
+    border-radius: 1rem;
 }
 
 .solution-column::before {
@@ -854,16 +851,12 @@ html[data-reveal-ready] .reveal.is-visible {
     .solution-columns {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
     }
 
     .solution-column {
         min-block-size: 28rem;
         padding: var(--space-8);
-    }
-
-    .solution-column + .solution-column {
-        border-block-start: 0;
-        border-inline-start: 1px solid var(--border-subtle);
     }
 }
 
@@ -889,7 +882,7 @@ html[data-reveal-ready] .reveal.is-visible {
 }
 
 .solution-column--tone-blue::before {
-    background: #0a2a35;
+    background: #63a4ff;
 }
 
 .solution-column--tone-blue .solution-column__head {
@@ -973,6 +966,36 @@ html[data-reveal-ready] .reveal.is-visible {
 
 .solution-column--tone-navy:hover .inline-action-link,
 .solution-column--tone-navy:focus-within .inline-action-link {
+    color: #0a2a35;
+}
+
+.solution-column--tone-blue:hover .solution-column__head,
+.solution-column--tone-blue:focus-within .solution-column__head {
+    color: rgba(10, 42, 53, 0.85);
+}
+
+.solution-column--tone-blue:hover .solution-column__number,
+.solution-column--tone-blue:focus-within .solution-column__number {
+    color: #0056d2;
+}
+
+.solution-column--tone-blue:hover h3,
+.solution-column--tone-blue:focus-within h3,
+.solution-column--tone-blue:hover .solution-column__summary,
+.solution-column--tone-blue:focus-within .solution-column__summary,
+.solution-column--tone-blue:hover .solution-column__boundary,
+.solution-column--tone-blue:focus-within .solution-column__boundary {
+    color: #0a2a35;
+}
+
+.solution-column--tone-blue:hover .btn-cta,
+.solution-column--tone-blue:focus-within .btn-cta {
+    background: #0a2a35;
+    color: #ffffff;
+}
+
+.solution-column--tone-blue:hover .inline-action-link,
+.solution-column--tone-blue:focus-within .inline-action-link {
     color: #0a2a35;
 }
 
