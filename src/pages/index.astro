@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
 import { PAGE_META } from '../data/site-meta';
 import { SOLUTIONS } from '../data/solutions';
-import { SEGMENTS } from '../data/segments';
+import SegmentMarquee from '../components/SegmentMarquee.astro';
 import { PROCESS_STEPS } from '../data/process';
 import PortfolioCarousel from '../components/PortfolioCarousel.astro';
 
@@ -113,20 +113,7 @@ const splitWords = (text: string): string[] => text.split(' ');
         </p>
       </div>
 
-      <div class="segment-marquee reveal">
-        <div class="segment-marquee__track">
-          <ul class="segment-marquee__set">
-            {SEGMENTS.map((segment) => (
-              <li class="segment-marquee__item">{segment.name}</li>
-            ))}
-          </ul>
-          <ul class="segment-marquee__set" aria-hidden="true">
-            {SEGMENTS.map((segment) => (
-              <li class="segment-marquee__item">{segment.name}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <SegmentMarquee />
     </div>
   </section>
 

@@ -1,0 +1,18 @@
+---
+import { SEGMENTS } from '../data/segments';
+---
+
+<div class="segment-marquee reveal">
+  <div class="segment-marquee__track">
+    <ul class="segment-marquee__set">
+      {SEGMENTS.map((segment) => (
+        <li class="segment-marquee__item">{segment.name}</li>
+      ))}
+    </ul>
+    <ul class="segment-marquee__set" aria-hidden="true">
+      {SEGMENTS.map((segment) => (
+        <li class="segment-marquee__item">{segment.name}</li>
+      ))}
+    </ul>
+  </div>
+</div>

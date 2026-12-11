@@ -1,7 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import { PAGE_META, ABOUT_CONTENT } from '../data/site-meta';
-import { SEGMENTS } from '../data/segments';
+import SegmentMarquee from '../components/SegmentMarquee.astro';
 ---
 
 <Layout
@@ -35,11 +35,7 @@ import { SEGMENTS } from '../data/segments';
         <p class="section-note">{ABOUT_CONTENT.segmentsIntro}</p>
       </div>
 
-      <ul class="segment-list">
-        {SEGMENTS.map((segment) => (
-          <li class="segment-item">{segment.name}</li>
-        ))}
-      </ul>
+      <SegmentMarquee />
     </div>
   </section>
 </Layout>
