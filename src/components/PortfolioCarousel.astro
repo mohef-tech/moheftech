@@ -92,7 +92,7 @@ const totalLabel = `0${PORTFOLIO_ITEMS.length}`;
 <script>
   const carousel = document.querySelector('[data-carousel]');
   if (carousel) {
-    const stage = carousel.querySelector('[data-carousel-stage]');
+    const stage = carousel.querySelector<HTMLElement>('[data-carousel-stage]');
     const cards = Array.from(carousel.querySelectorAll('[data-carousel-card]'));
     const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
     const status = carousel.querySelector('[data-carousel-status]');
