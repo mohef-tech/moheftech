@@ -29,6 +29,8 @@
     --cta-bg-hover: var(--brand-blue-700);
     --cta-fg: var(--neutral-0);
     --border-control: var(--line-light-control);
+    --border-subtle: var(--line-light-subtle);
+    --link-hover: var(--brand-blue-700);
     --focus-ring-light: var(--brand-blue-600);
 
     /* 2.2 Lapisan Semantic — Konteks Section Gelap (#0A2A35) */
