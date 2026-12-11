@@ -102,7 +102,7 @@ const totalLabel = `0${PORTFOLIO_ITEMS.length}`;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const total = cards.length;
     let current = 0;
-    let timer = null;
+    let timer: number | null = null;
     let manualPaused = false;
     let hoverPaused = false;
 
@@ -133,7 +133,7 @@ const totalLabel = `0${PORTFOLIO_ITEMS.length}`;
       }
     };
 
-    const goTo = (index) => {
+    const goTo = (index: number) => {
       current = (index + total) % total;
       render();
     };
@@ -166,7 +166,7 @@ const totalLabel = `0${PORTFOLIO_ITEMS.length}`;
         }
       });
     });
-    stage?.addEventListener('keydown', (event) => {
+    stage?.addEventListener('keydown', (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         goTo(current - 1);
