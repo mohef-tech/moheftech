@@ -19,7 +19,7 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         <BrandLogo variant="dark" markHeight={28} />
       </a>
       <p class="site-footer__summary">
-        Penyedia layanan IT B2B untuk perawatan sistem berjalan, pembangunan software dan integrasi AI, serta proyek infrastruktur dan perangkat.
+        Konsultan dan layanan IT untuk perawatan sistem berjalan, software dan AI, serta infrastruktur dan perangkat.
       </p>
       <p class="site-footer__region">
         Wilayah layanan tahap awal: {SITE_CONFIG.serviceRegion}
@@ -27,7 +27,7 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
     </div>
 
     <div class="site-footer__group">
-      <p class="site-footer__label">Peta situs</p>
+      <p class="site-footer__label">Info</p>
       <ul class="site-footer__list">
         {FOOTER_SITEMAP_ITEMS.map((item) => (
           <li>
@@ -40,7 +40,7 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
     </div>
 
     <div class="site-footer__group">
-      <p class="site-footer__label">Kelompok solusi &amp; kontak</p>
+      <p class="site-footer__label">Solusi</p>
       <ul class="site-footer__list">
         {SOLUTIONS.map((solution) => (
           <li>
@@ -63,11 +63,25 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         </li>
       </ul>
     </div>
+    <div class="site-footer__group">
+      <p class="site-footer__label">Hubungi Kami</p>
+      <ul class="site-footer__list">
+        <li><a href={generalWhatsAppUrl} class="site-footer__link" target="_blank" rel="noopener noreferrer">WhatsApp 082336744354</a></li>
+        <li><a href="mailto:moheftech@gmail.com" class="site-footer__link">moheftech@gmail.com</a></li>
+        <li><span class="site-footer__link">Mojokerto, Jawa Timur</span></li>
+      </ul>
+      <p class="site-footer__label site-footer__label--spaced">Temukan Kami</p>
+      <div class="site-footer__pills">
+        <a href="https://www.instagram.com/moheftech" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@moheftech_" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href={generalWhatsAppUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
   </div>
 
   <div class="container site-footer__bottom">
     <p class="site-footer__meta">
-      {SITE_CONFIG.brandName} · {SITE_CONFIG.serviceRegion}
+      © 2026 {SITE_CONFIG.brandName} · {SITE_CONFIG.serviceRegion}
     </p>
   </div>
 </footer>

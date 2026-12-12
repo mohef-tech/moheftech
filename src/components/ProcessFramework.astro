@@ -1,0 +1,83 @@
+---
+import { PROCESS_STEPS } from '../data/process';
+---
+
+<div class="process-framework" data-process-framework>
+  <div class="process-framework__pills" role="tablist" aria-label="Tahap cara kerja">
+    {PROCESS_STEPS.map((step, index) => (
+      <button
+        type="button"
+        role="tab"
+        class="process-framework__pill"
+        data-process-pill
+        aria-selected={index === 0 ? 'true' : 'false'}
+      >
+        <span>0{step.stepOrder}</span> {step.title}
+      </button>
+    ))}
+  </div>
+
+  <div class="process-framework__stage">
+    <button type="button" class="process-framework__arrow" data-process-prev aria-label="Tahap sebelumnya">←</button>
+
+    <div class="process-framework__card">
+      {PROCESS_STEPS.map((step, index) => (
+        <article class="process-framework__panel" data-process-panel hidden={index !== 0}>
+          <div class="process-framework__visual" aria-hidden="true">
+            {index === 0 && (
+              <svg viewBox="0 0 400 320">
+                <rect x="52" y="58" width="210" height="92" rx="28" />
+                <path d="M92 150l-18 48 62-48" />
+                <rect x="150" y="168" width="198" height="92" rx="28" class="is-light" />
+                <path d="M308 260l18 42-58-42" class="is-light" />
+                <circle cx="96" cy="104" r="9" class="is-dot" />
+                <circle cx="132" cy="104" r="9" class="is-dot" />
+                <circle cx="168" cy="104" r="9" class="is-dot" />
+              </svg>
+            )}
+            {index === 1 && (
+              <svg viewBox="0 0 400 320">
+                <rect x="58" y="42" width="284" height="236" rx="18" />
+                <path d="M58 104h284M132 42v236M132 190h210" class="is-line" />
+                <circle cx="238" cy="148" r="54" class="is-ring" />
+                <path d="m276 188 58 58" class="is-line" />
+                <path d="M88 238h120M88 258h82" class="is-line" />
+              </svg>
+            )}
+            {index === 2 && (
+              <svg viewBox="0 0 400 320">
+                <path d="M72 128 200 66l128 62v118L200 308 72 246Z" />
+                <path d="M72 128l128 62 128-62M200 190v118" class="is-line" />
+                <circle cx="200" cy="132" r="52" class="is-badge" />
+                <path d="m176 132 17 17 34-38" class="is-check" />
+              </svg>
+            )}
+          </div>
+          <div class="process-framework__copy">
+            <p class="process-framework__number">0{step.stepOrder}</p>
+            <h3>{step.title}</h3>
+            <p class="process-framework__desc">{step.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <button type="button" class="process-framework__arrow" data-process-next aria-label="Tahap berikutnya">→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-process-framework]').forEach((root) => {
+    const pills = [...root.querySelectorAll('[data-process-pill]')];
+    const panels = [...root.querySelectorAll('[data-process-panel]')];
+    let active = 0;
+    const show = (next) => {
+      active = (next + panels.length) % panels.length;
+      pills.forEach((pill, index) => pill.setAttribute('aria-selected', String(index === active)));
+      panels.forEach((panel, index) => { panel.hidden = index !== active; });
+    };
+    pills.forEach((pill, index) => pill.addEventListener('click', () => show(index)));
+    root.querySelector('[data-process-prev]')?.addEventListener('click', () => show(active - 1));
+    root.querySelector('[data-process-next]')?.addEventListener('click', () => show(active + 1));
+  });
+</script>

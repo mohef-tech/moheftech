@@ -43,19 +43,19 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         name: 'IT Terurus',
         modelLabel: 'Layanan langganan perawatan sistem berjalan',
         shortSummary:
-            'Merawat komputer kerja, server, jaringan, dan pencadangan data yang sudah berjalan melalui helpdesk, maintenance berkala, monitoring, backup, dan laporan rutin.',
+            'Bantuan kendala harian, perawatan berkala, pemantauan, pencadangan data, dan laporan kondisi untuk perangkat serta jaringan yang sudah aktif.',
         boundaryNote:
-            'Fokus merawat sistem dan perangkat yang sudah ada, bukan proyek pengadaan paket perangkat baru.',
+            'Untuk sistem yang sudah ada, bukan pengadaan paket perangkat baru.',
         benefitHeadline:
-            'Sistem dan perangkat yang sudah berjalan tetap terawat tanpa mengganggu kerja harian',
+            'Sistem yang sudah berjalan tetap terawat',
         introParagraph:
-            'Layanan langganan untuk instansi dan usaha yang sudah memiliki perangkat atau jaringan aktif, tetapi membutuhkan tim teknis untuk merawat, memantau, dan menangani kendala harian secara rutin.',
+            'Layanan langganan untuk perusahaan dan usaha yang sudah memiliki perangkat atau jaringan aktif, tetapi membutuhkan bantuan teknis rutin untuk merawat, memantau, dan menangani kendala harian dengan jadwal serta ruang lingkup yang disepakati.',
         workScopes: [
-            'Helpdesk untuk penanganan kendala teknis pengguna sehari-hari pada komputer kerja, aplikasi kantor, dan koneksi jaringan.',
-            'Maintenance berkala untuk pembersihan sistem, pembaruan perangkat lunak, dan pengecekan kesehatan perangkat keras.',
-            'Monitoring kondisi server, jaringan lokal, dan layanan penting agar gangguan terdeteksi lebih awal.',
-            'Backup data rutin serta pengujian pemulihan berkas penting sesuai jadwal yang disepakati.',
-            'Penyusunan laporan kondisi perangkat dan catatan pekerjaan perawatan sebagai bahan evaluasi pimpinan.',
+            'Helpdesk, yaitu pencatatan dan penanganan kendala teknis pengguna sehari-hari pada komputer kerja, aplikasi kantor, printer, dan koneksi jaringan.',
+            'Maintenance atau perawatan berkala untuk pembersihan sistem, pembaruan perangkat lunak, dan pengecekan kesehatan perangkat keras.',
+            'Monitoring atau pemantauan kondisi server, jaringan lokal, dan layanan penting sesuai akses yang diberikan agar gangguan diketahui lebih awal.',
+            'Backup atau pencadangan data rutin serta pengujian pemulihan berkas penting sesuai jadwal, media penyimpanan, dan batas tanggung jawab data yang disepakati.',
+            'Laporan kondisi perangkat dan catatan pekerjaan perawatan sebagai bahan evaluasi.',
         ],
         boundaryRule: {
             title: 'Batas tanggung jawab perangkat pada IT Terurus',
@@ -76,18 +76,18 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         name: 'Software & AI',
         modelLabel: 'Pekerjaan pembuatan aplikasi, integrasi AI, dan otomasi',
         shortSummary:
-            'Membangun aplikasi bisnis, menata database, mengerjakan sistem POS, absensi, booking, ticketing, integrasi AI atau chatbot, serta otomasi pencatatan kerja.',
+            'Aplikasi bisnis, database, POS kasir, absensi, booking, ticketing, chatbot, dan otomasi pencatatan sesuai alur kerja yang disepakati.',
         boundaryNote:
-            'Pekerjaan pengembangan perangkat lunak dan integrasi alur digital sesuai kebutuhan instansi atau usaha.',
+            'Ruang lingkup, data, dan hasil pengujian disepakati sebelum dipakai.',
         benefitHeadline:
-            'Bangun aplikasi bisnis dan otomasi kerja sesuai alur instansi atau usaha Anda',
+            'Software mengikuti cara kerja perusahaan atau usahamu',
         introParagraph:
-            'Kami mengerjakan pembangunan perangkat lunak, penataan database, integrasi asisten AI, dan otomasi pencatatan agar pencatatan manual dan data yang tersebar menjadi rapi.',
+            'Kami membangun aplikasi, menata database sebagai tempat data tersimpan dan dicari kembali, mengintegrasikan asisten AI, serta mengotomasi pencatatan agar data yang tersebar menjadi rapi.',
         workScopes: [
-            'Pembuatan aplikasi bisnis web maupun internal yang disesuaikan dengan alur kerja instansi atau usaha.',
+            'Pembuatan aplikasi bisnis web maupun internal yang disesuaikan dengan alur kerja perusahaan atau usaha.',
             'Perancangan dan penataan database agar penyimpanan, pencarian, dan rekap data berjalan rapi.',
-            'Pembangunan sistem kasir (POS), pencatatan absensi, sistem booking jadwal, dan sistem ticketing layanan sesuai kebutuhan.',
-            'Integrasi AI dan chatbot untuk membantu menjawab pertanyaan berulang atau merangkum informasi dari dokumen internal.',
+            'Pembangunan POS kasir, pencatatan absensi, sistem booking jadwal, dan ticketing untuk mencatat keluhan, penanggung jawab, serta status penanganan.',
+            'Integrasi AI dan chatbot untuk membantu menjawab pertanyaan berulang dari informasi usaha atau dokumen internal yang disepakati, dengan hak akses yang diatur dan hasil penting tetap ditinjau manusia.',
             'Otomasi alur administrasi dan pemindahan data antar-sistem untuk mengurangi pekerjaan input berulang.',
         ],
     },
@@ -99,18 +99,18 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         name: 'Infrastruktur & Perangkat',
         modelLabel: 'Proyek pengadaan, pemasangan, dan kolaborasi ruang 3D',
         shortSummary:
-            'Menangani proyek pengadaan dan pemasangan server, jaringan, PC atau laptop, printer, dukungan perangkat, serta perencanaan tata ruang dan desain 3D.',
+            'Pengadaan dan pemasangan server, jaringan, PC, laptop, dan printer. Penataan ruang serta visualisasi 3D dikerjakan bersama mitra tata ruang.',
         boundaryNote:
-            'Fokus pada proyek pengadaan baru, pemasangan fisik, dan penggantian perangkat satu paket besar.',
+            'Untuk proyek baru atau penggantian satu paket besar.',
         benefitHeadline:
-            'Siapkan perangkat keras, jaringan, dan tata ruang kerja dalam satu rancangan pemasangan yang rapi',
+            'Perangkat dan jaringan siap dipakai sejak awal',
         introParagraph:
-            'Layanan berbasis proyek untuk menyiapkan infrastruktur IT dari awal, memperluas jaringan kantor, atau mengganti perangkat kerja dalam satu paket pengadaan dan pemasangan.',
+            'Layanan berbasis proyek untuk menyiapkan infrastruktur IT dari awal, memperluas jaringan kantor, atau mengganti perangkat kerja dalam satu paket pengadaan dan pemasangan sesuai ruang lingkup yang disepakati.',
         workScopes: [
             'Pengadaan dan pemasangan unit server beserta pengaturan dasar ruang dan rak perangkat.',
             'Pemasangan dan penataan jaringan kabel maupun nirkabel antar-ruangan kerja.',
             'Pengadaan, perakitan, dan penyiapan awal PC, laptop, printer, serta perangkat pendukung kerja.',
-            'Dukungan penyiapan perangkat di lokasi hingga seluruh unit siap dipakai oleh pengguna.',
+            'Penyiapan perangkat di lokasi sesuai ruang lingkup proyek hingga unit yang disepakati siap dipakai pengguna.',
             'Perencanaan tata ruang dan visualisasi desain 3D untuk menyiapkan penempatan meja kerja, jalur kabel, dan titik perangkat sebelum pemasangan dimulai.',
         ],
         boundaryRule: {
@@ -125,7 +125,7 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
             summary:
                 'Untuk kebutuhan penataan ruangan yang menggabungkan pekerjaan fisik ruangan dan perangkat teknologi, pengerjaan dilakukan melalui kolaborasi terbuka dengan pembagian tanggung jawab yang terpisah.',
             mohefResponsibility:
-                'Mohef Tech bertanggung jawab penuh atas perencanaan titik jaringan, instalasi perangkat keras, dan penyiapan infrastruktur IT.',
+                'Mohef Tech bertanggung jawab atas perencanaan titik jaringan, instalasi perangkat keras, dan penyiapan infrastruktur IT sesuai ruang lingkup proyek yang disepakati.',
             partnerResponsibility:
                 'Mitra tata ruang bertanggung jawab atas perencanaan tata letak ruangan dan pemodelan desain ruang 3D.',
             attributionText: 'Didukung mitra tata ruang.',

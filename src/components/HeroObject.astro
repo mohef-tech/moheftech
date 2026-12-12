@@ -1,0 +1,177 @@
+<div class="hero-object" aria-hidden="true">
+  <canvas id="hero-object-canvas"></canvas>
+</div>
+
+<script>
+  // @ts-ignore - Three.js dimuat sebagai modul lokal agar hero tetap ringan dan tanpa instalasi tambahan.
+  import * as THREE from '../vendor/three.module.js';
+
+  const canvas = document.getElementById('hero-object-canvas');
+
+  if (canvas instanceof HTMLCanvasElement) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(6.4, 5.2, 7.4);
+    camera.lookAt(0, 0.25, 0);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight);
+    const blueLight = new THREE.PointLight(0x63a4ff, 18, 12);
+    blueLight.position.set(-3, 3, 3);
+    scene.add(blueLight);
+
+    const root = new THREE.Group();
+    root.rotation.y = -0.12;
+    root.position.x = 0.58;
+    root.position.y = 0.48;
+    root.scale.setScalar(0.98);
+    scene.add(root);
+
+    const navy = new THREE.MeshStandardMaterial({ color: 0x0a2a35, roughness: 0.42, metalness: 0.28 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x071e27, roughness: 0.5, metalness: 0.35 });
+    const blue = new THREE.MeshStandardMaterial({ color: 0x0056d2, roughness: 0.28, metalness: 0.18 });
+    const lightBlue = new THREE.MeshStandardMaterial({ color: 0x63a4ff, roughness: 0.24, metalness: 0.12, emissive: 0x123f7a, emissiveIntensity: 0.55 });
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.08 });
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: 0x1d6fe8,
+      roughness: 0.16,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.82,
+    });
+
+    const infra = new THREE.Group();
+    infra.position.y = -1.82;
+    const server = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.62, 2.65), navy);
+    infra.add(server);
+    const serverTop = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.1, 2.4), dark);
+    serverTop.position.y = 0.36;
+    infra.add(serverTop);
+    for (let i = 0; i < 5; i += 1) {
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.055, 0.035), lightBlue);
+      vent.position.set(-0.82, -0.16 + i * 0.1, 1.345);
+      infra.add(vent);
+    }
+    [-0.12, 0.14].forEach((y, index) => {
+      const lamp = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 20, 20),
+        index === 0 ? lightBlue : white,
+      );
+      lamp.position.set(1.25 + index * 0.34, y, 1.36);
+      infra.add(lamp);
+    });
+    root.add(infra);
+
+    const software = new THREE.Group();
+    software.position.y = -0.18;
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.2, 2.35), glass);
+    software.add(panel);
+    const panelEdge = new THREE.Mesh(
+      new THREE.BoxGeometry(3.34, 0.07, 2.44),
+      new THREE.MeshBasicMaterial({ color: 0x9cc4ff, wireframe: true, transparent: true, opacity: 0.35 }),
+    );
+    software.add(panelEdge);
+    [0.42, 0.78, 0.58, 1.02].forEach((height, index) => {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.3, height, 0.3), index === 3 ? white : lightBlue);
+      bar.position.set(-1.05 + index * 0.58, 0.1 + height / 2, 0.48);
+      software.add(bar);
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 16, 48), white);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(0.92, 0.2, -0.48);
+    software.add(ring);
+    const ringCore = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), lightBlue);
+    ringCore.position.copy(ring.position);
+    ringCore.position.y += 0.08;
+    software.add(ringCore);
+    root.add(software);
+
+    const ai = new THREE.Group();
+    ai.position.y = 1.58;
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.58, 2), white);
+    ai.add(core);
+    const coreInner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), blue);
+    ai.add(coreInner);
+    const orbit = new THREE.Mesh(
+      new THREE.TorusGeometry(1.02, 0.018, 10, 96),
+      new THREE.MeshBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.72 }),
+    );
+    orbit.rotation.x = Math.PI / 2.35;
+    orbit.rotation.y = 0.35;
+    ai.add(orbit);
+    const nodes = new THREE.Group();
+    for (let i = 0; i < 6; i += 1) {
+      const angle = (i / 6) * Math.PI * 2;
+      const node = new THREE.Mesh(
+        new THREE.SphereGeometry(i % 2 === 0 ? 0.1 : 0.075, 20, 20),
+        i % 2 === 0 ? lightBlue : white,
+      );
+      node.position.set(Math.cos(angle) * 1.02, Math.sin(angle) * 0.28, Math.sin(angle) * 0.82);
+      nodes.add(node);
+      const lineGeometry = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        node.position.clone(),
+      ]);
+      nodes.add(new THREE.Line(
+        lineGeometry,
+        new THREE.LineBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.42 }),
+      ));
+    }
+    ai.add(nodes);
+    root.add(ai);
+
+    const connectorGeometry = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, -1.12, 0),
+      new THREE.Vector3(0, 0.72, 0),
+    ]);
+    root.add(new THREE.Line(
+      connectorGeometry,
+      new THREE.LineDashedMaterial({ color: 0x63a4ff, dashSize: 0.09, gapSize: 0.09, transparent: true, opacity: 0.65 }),
+    ));
+    root.children[root.children.length - 1].computeLineDistances();
+
+    const resize = () => {
+      const width = canvas.clientWidth || 560;
+      const height = canvas.clientHeight || width;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    let pointerX = 0;
+    let pointerY = 0;
+    if (!reduceMotion) {
+      window.addEventListener('pointermove', (event) => {
+        pointerX = (event.clientX / window.innerWidth - 0.5) * 0.22;
+        pointerY = (event.clientY / window.innerHeight - 0.5) * 0.12;
+      }, { passive: true });
+    }
+
+    const clock = new THREE.Clock();
+    const render = () => {
+      const t = clock.getElapsedTime();
+      if (!reduceMotion) {
+        infra.position.y = -1.82 + Math.sin(t * 0.85) * 0.045;
+        software.position.y = -0.18 + Math.sin(t * 0.85 + 1.4) * 0.065;
+        ai.position.y = 1.58 + Math.sin(t * 0.85 + 2.8) * 0.085;
+        nodes.rotation.y = t * 0.28;
+        orbit.rotation.z = t * 0.16;
+        core.rotation.y = t * 0.22;
+        coreInner.rotation.x = t * 0.3;
+        root.rotation.y += ((-0.12 + pointerX) - root.rotation.y) * 0.035;
+        root.rotation.x += ((pointerY * 0.45) - root.rotation.x) * 0.035;
+      }
+      renderer.render(scene, camera);
+      if (!reduceMotion) requestAnimationFrame(render);
+    };
+    render();
+  }
+</script>

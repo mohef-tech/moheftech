@@ -1,18 +1,27 @@
 ---
 import { SEGMENTS } from '../data/segments';
+
+const icons: Record<string, string> = {
+  pemerintahan: '<path d="M4 21h16M6 21v-8M10 21v-8M14 21v-8M18 21v-8M3 13l9-7 9 7H3Z"/>',
+  pendidikan: '<path d="m12 4 10 5-10 5L2 9l10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/>',
+  kesehatan: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  kecantikan: '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>',
+  'umkm-startup': '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6c0 2-1.5 3.5-3.5 3.5S14 8 12 8s-3.5 1.5-5.5 1.5S3 8 3 6Z"/><path d="M9 20v-6h6v6"/>',
+};
+const sets = [0, 1, 2];
 ---
 
 <div class="segment-marquee reveal">
   <div class="segment-marquee__track">
-    <ul class="segment-marquee__set">
-      {SEGMENTS.map((segment) => (
-        <li class="segment-marquee__item">{segment.name}</li>
-      ))}
-    </ul>
-    <ul class="segment-marquee__set" aria-hidden="true">
-      {SEGMENTS.map((segment) => (
-        <li class="segment-marquee__item">{segment.name}</li>
-      ))}
-    </ul>
+    {sets.map((set) => (
+      <ul class="segment-marquee__set" aria-hidden={set > 0 ? 'true' : undefined}>
+        {SEGMENTS.map((segment) => (
+          <li class="segment-marquee__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[segment.slug]} />
+            <span>{segment.name}</span>
+          </li>
+        ))}
+      </ul>
+    ))}
   </div>
 </div>

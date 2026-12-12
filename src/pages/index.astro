@@ -6,7 +6,9 @@ import { PAGE_META } from '../data/site-meta';
 import { SOLUTIONS } from '../data/solutions';
 import SegmentMarquee from '../components/SegmentMarquee.astro';
 import { PROCESS_STEPS } from '../data/process';
-import PortfolioCarousel from '../components/PortfolioCarousel.astro';
+import PortfolioShowcase from '../components/PortfolioShowcase.astro';
+import ProcessFramework from '../components/ProcessFramework.astro';
+import HeroObject from '../components/HeroObject.astro';
 
 const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
 
@@ -16,23 +18,26 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
   title={PAGE_META.home.title}
   description={PAGE_META.home.description}
   showClosingCta={true}
+  darkHero={true}
 >
   <section class="hero-section">
-    <div class="container">
-      <div class="hero-inner reveal">
-        <p class="eyebrow-text">
-          Layanan IT B2B · {SITE_CONFIG.serviceRegion}
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow-text hero-eyebrow">
+          Konsultan dan layanan IT · {SITE_CONFIG.serviceRegion}
         </p>
-        <h1 data-hero data-split-words>
-          Sistem berjalan, software dibangun, infrastruktur siap.
+        <h1>
+          Kami hadir,<br />
+          <span class="hero-word-outline">untuk setiap</span><br />
+          <span class="hero-word-accent">persoalanmu.</span>
         </h1>
-        <p data-lead class="editorial-row__summary">
-          Mohef Tech membantu instansi dan pelaku usaha di {SITE_CONFIG.serviceRegion} menangani perawatan perangkat aktif, pengembangan aplikasi bisnis, hingga pemasangan jaringan dan ruang kerja.
+        <p data-lead class="hero-lead">
+          Mohef Tech mengelola infrastruktur, software, dan AI untuk bisnis di {SITE_CONFIG.serviceRegion}.
         </p>
-        <div class="hero-action">
+        <div class="hero-actions">
           <a
             href={heroWhatsAppUrl}
-            class="btn-cta"
+            class="btn-cta btn-cta--on-dark"
             data-cta
             target="_blank"
             rel="noopener noreferrer"
@@ -40,42 +45,33 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
             <span>Konsultasi Gratis</span>
             <Icon name="arrow-up-right" size={16} />
           </a>
+          <a href="/solusi" class="hero-secondary-link" data-action>
+            <span>Lihat Solusi</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
         </div>
       </div>
+
+      <HeroObject />
     </div>
   </section>
 
-  <section class="page-section" aria-labelledby="solusi-heading">
-    <div class="container">
+  <section class="page-section solution-section" aria-labelledby="solusi-heading">
+    <div class="container container-wide">
       <div class="section-head reveal">
         <p class="eyebrow-text">Solusi</p>
-        <h2 id="solusi-heading" data-split-words>Pilih jalur solusi sesuai kebutuhan kerja Anda</h2>
-        <p class="section-note">
-          Kelompok 01 merawat sistem yang sudah berjalan, sedangkan kelompok 03 menangani proyek pengadaan dan pemasangan perangkat baru.
-        </p>
+        <h2 id="solusi-heading" data-split-words>Tiga kelompok solusi, satu pintu</h2>
       </div>
-
-      <ul class="solution-columns reveal">
+      <ul class="solution-rows reveal">
         {SOLUTIONS.map((solution) => (
-          <li class={`solution-column solution-column--tone-${solution.tone}`}>
-            <p class="solution-column__head">
-              <span class="solution-column__number tabular-num">{solution.number}</span>
-              <span class="solution-column__name">{solution.name}</span>
+          <li class="solution-row">
+            <p class="solution-row__head">
+              <span class="solution-row__number tabular-num">{solution.number}</span>
+              <span class="solution-row__name">{solution.name}</span>
             </p>
             <h3>{solution.benefitHeadline}</h3>
-            <p class="solution-column__summary">{solution.shortSummary}</p>
-            <p class="solution-column__boundary">{solution.boundaryNote}</p>
-            <div class="solution-column__actions">
-              <a
-                href={buildWhatsAppUrl({ type: 'solution', solutionName: solution.name })}
-                class="btn-cta btn-cta--compact"
-                data-cta
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Konsultasi Gratis</span>
-                <Icon name="arrow-up-right" size={16} />
-              </a>
+            <p class="solution-row__summary">{solution.shortSummary}</p>
+            <div class="solution-row__actions">
               <a href={solution.href} class="inline-action-link" data-action>
                 <span>Lihat rincian</span>
                 <Icon name="arrow-right" size={16} />
@@ -87,55 +83,34 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
     </div>
   </section>
 
-  <section class="page-section page-section--tint" aria-labelledby="segmen-heading">
-    <div class="container">
+  <section class="page-section segment-section" aria-labelledby="segmen-heading">
+    <div class="container container-wide">
       <div class="section-head reveal">
-        <p class="eyebrow-text">Segmen</p>
-        <h2 id="segmen-heading" data-split-words>Segmen yang dilayani pada tahap awal</h2>
-        <p class="section-note">
-          Cakupan layanan B2B Mohef Tech di {SITE_CONFIG.serviceRegion} difokuskan pada lima bidang instansi dan usaha berikut.
-        </p>
+        <p class="eyebrow-text">Segmentasi</p>
+        <h2 id="segmen-heading" data-split-words>Fokus segmen tahap awal</h2>
       </div>
-
       <SegmentMarquee />
     </div>
   </section>
 
-  <section class="page-section" aria-labelledby="proses-heading">
-    <div class="container">
+  <section class="page-section process-section" aria-labelledby="proses-heading">
+    <div class="container container-wide">
       <div class="section-head reveal">
         <p class="eyebrow-text">Proses</p>
         <h2 id="proses-heading" data-split-words>Cara kerja dalam tiga tahap</h2>
-        <p class="section-note">
-          Setiap pekerjaan dimulai dari pembicaraan masalah awal hingga serah terima hasil yang jelas.
-        </p>
+        <p class="section-note">Mulai dari masalah yang dihadapi, ruang lingkup yang disepakati, sampai hasil yang diuji dan diserahterimakan.</p>
       </div>
-
-      <ol class="process-rows">
-        {PROCESS_STEPS.map((step, index) => (
-          <li class="process-row reveal" style={`--reveal-delay: ${index * 80}ms`}>
-            <div class="process-row__side">
-              <p class="process-row__number tabular-num">{`0${step.stepOrder}`}</p>
-              <Icon name={step.icon} size={40} />
-            </div>
-            <h3>{step.title}</h3>
-            <p class="process-row__desc">{step.description}</p>
-          </li>
-        ))}
-      </ol>
+      <ProcessFramework />
     </div>
   
   <section class="portfolio-section" aria-labelledby="portofolio-heading">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow-text">Portofolio</p>
-        <h2 id="portofolio-heading" data-split-words>Karya yang bisa dicek langsung.</h2>
-        <p class="section-note">
-          Geser kartu untuk melihat karya lainnya.
-        </p>
+        <h2 id="portofolio-heading" data-split-words>Contoh karya dan demo</h2>
       </div>
 
-      <PortfolioCarousel />
+      <PortfolioShowcase />
     </div>
   </section>
 </section>

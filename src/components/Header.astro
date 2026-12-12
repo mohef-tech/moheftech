@@ -39,7 +39,7 @@ const generalWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
       aria-label={SITE_CONFIG.headerAriaLabel}
       aria-current={normalizedCurrent === '/' ? 'page' : undefined}
     >
-      <BrandLogo variant="light" markHeight={28} markClass="header-mark" />
+      <BrandLogo variant={normalizedCurrent === '/' ? 'dark' : 'light'} markHeight={28} markClass="header-mark" />
     </a>
 
     <div class="site-header__desktop">

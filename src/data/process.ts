@@ -18,13 +18,13 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
         icon: 'survey',
         title: 'Survei dan Rancangan',
         description:
-            'Kami memeriksa kondisi lapangan atau alur kerja yang berjalan, lalu menyusun rancangan pekerjaan dan rincian batas tanggung jawab sebelum pengerjaan dimulai.',
+            'Kami memeriksa kondisi lapangan atau alur kerja yang berjalan, lalu menyusun rancangan, ruang lingkup, dan batas tanggung jawab untuk disepakati sebelum pengerjaan dimulai.',
     },
     {
         stepOrder: 3,
         icon: 'check-circle',
         title: 'Pengerjaan dan Serah Terima',
         description:
-            'Pekerjaan dilaksanakan sesuai rancangan yang disepakati, diuji bersama pengguna di lokasi, dan diserahterimakan dengan catatan teknis yang jelas.',
+            'Pekerjaan dilaksanakan sesuai rancangan yang disepakati, diuji bersama pengguna, lalu diserahterimakan dengan catatan teknis yang jelas.',
     },
 ] as const;

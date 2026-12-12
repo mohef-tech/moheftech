@@ -25,29 +25,29 @@ export const FOOTER_SITEMAP_ITEMS: readonly NavItem[] = [
 
 export const PAGE_META = {
     home: {
-        title: 'Mohef Tech | Layanan IT B2B di Mojokerto',
+        title: 'Mohef Tech | Konsultan dan Layanan IT di Mojokerto',
         description:
-            'Penyedia layanan IT B2B di Mojokerto untuk perawatan sistem berjalan (IT Terurus), pembuatan software dan integrasi AI, serta pengadaan infrastruktur dan perangkat.',
+            'Mohef Tech membantu perusahaan dan usaha di Mojokerto merawat sistem yang sudah berjalan, membangun software dan AI, serta menyiapkan infrastruktur dan perangkat.',
     },
     solutions: {
-        title: 'Solusi IT B2B | Mohef Tech Mojokerto',
+        title: 'Solusi IT | Mohef Tech Mojokerto',
         description:
-            'Tiga kelompok solusi IT B2B Mohef Tech di Mojokerto: IT Terurus, Software dan AI, serta Infrastruktur dan Perangkat dengan batas layanan yang jelas.',
+            'Tiga jalur solusi Mohef Tech di Mojokerto: IT Terurus, Software dan AI, serta Infrastruktur dan Perangkat dengan batas layanan yang jelas.',
     },
     catalog: {
-        title: 'Katalog Solusi dan Perangkat | Mohef Tech Mojokerto',
+        title: 'Katalog Contoh Pekerjaan IT | Mohef Tech Mojokerto',
         description:
-            'Indeks referensi solusi dan perangkat IT B2B Mohef Tech di Mojokerto. Rincian kebutuhan dan penyesuaian dibahas langsung melalui konsultasi gratis di WhatsApp.',
+            'Contoh pekerjaan IT Terurus, Software dan AI, serta Infrastruktur dan Perangkat yang dapat dikonsultasikan bersama Mohef Tech di Mojokerto.',
     },
     about: {
-        title: 'Tentang Mohef Tech | Penyedia Layanan IT B2B Mojokerto',
+        title: 'Tentang Mohef Tech | Konsultan dan Layanan IT Mojokerto',
         description:
-            'Profil singkat Mohef Tech sebagai penyedia layanan IT B2B di Mojokerto, cara kerja tiga tahap, serta segmen pemerintahan, pendidikan, kesehatan, kecantikan, dan UMKM/Startup.',
+            'Mohef Tech adalah konsultan dan penyedia layanan IT di Mojokerto dengan batas layanan, cara kerja, dan tanggung jawab yang disepakati sejak awal.',
     },
     contact: {
         title: 'Kontak Konsultasi Gratis | Mohef Tech Mojokerto',
         description:
-            'Mulai konsultasi gratis kebutuhan IT instansi atau usaha Anda di Mojokerto langsung melalui WhatsApp resmi Mohef Tech.',
+            'Mulai konsultasi gratis kebutuhan IT perusahaan atau usahamu di Mojokerto langsung melalui WhatsApp Mohef Tech.',
     },
     notFound: {
         title: 'Halaman Tidak Ditemukan | Mohef Tech',
@@ -58,22 +58,22 @@ export const PAGE_META = {
 
 export const ABOUT_CONTENT = {
     eyebrow: 'Tentang Mohef Tech · Mojokerto',
-    headline: 'Penyedia layanan IT B2B untuk instansi dan usaha di Mojokerto',
+    headline: 'Konsultan dan layanan IT untuk perusahaan dan usaha di Mojokerto',
     paragraphs: [
-        'Mohef Tech berbasis di Mojokerto dan berfokus menyediakan layanan teknologi informasi untuk kebutuhan instansi maupun pelaku usaha.',
-        'Pekerjaan dibagi secara jelas ke dalam tiga kelompok sejajar: perawatan sistem yang sudah berjalan (IT Terurus), pembuatan aplikasi bisnis dan integrasi AI (Software dan AI), serta proyek pengadaan dan pemasangan perangkat keras maupun jaringan (Infrastruktur dan Perangkat).',
-        'Pemisahan ini menjaga agar setiap calon klien mengetahui sejak awal apakah kebutuhannya masuk perawatan rutin, pengembangan perangkat lunak, atau proyek pemasangan fisik.',
+        'Mohef Tech berbasis di Mojokerto dan membantu perusahaan serta usaha menangani kebutuhan IT dalam satu pintu.',
+        'Pekerjaan dibagi menjadi tiga jalur sejajar: merawat sistem yang sudah berjalan, membangun software dan AI, serta menyiapkan infrastruktur dan perangkat. Pembagian ini membuat batas perawatan rutin, pengembangan, dan proyek pemasangan jelas sejak konsultasi.',
+        'Setiap pekerjaan dimulai dari masalah yang dihadapi, dilanjutkan pemetaan kondisi atau alur kerja, lalu ruang lingkup dan batas tanggung jawab disepakati sebelum pengerjaan. Hasilnya diuji bersama pengguna dan diserahterimakan dengan catatan yang jelas.',
     ],
-    segmentsHeading: 'Segmen yang dilayani pada tahap awal',
+    segmentsHeading: 'Fokus segmen tahap awal',
     segmentsIntro:
-        'Layanan B2B Mohef Tech diarahkan untuk mendukung kebutuhan kerja pada lima segmen utama di wilayah Mojokerto.',
+        'Layanan diarahkan untuk kebutuhan IT pada lima bidang berikut di wilayah Mojokerto.',
 } as const;
 
 export const CONTACT_CONTENT = {
     eyebrow: 'Kontak · Mojokerto',
-    headline: 'Mulai konsultasi gratis langsung melalui WhatsApp',
+    headline: 'Ceritakan kebutuhan IT perusahaan atau usahamu',
     intro:
-        'Wilayah layanan tahap awal Mohef Tech berfokus di Mojokerto. Agar pembahasan awal berjalan cepat dan tepat sasaran, siapkan tiga informasi dasar berikut sebelum menghubungi kami.',
+        'Wilayah layanan tahap awal berfokus di Mojokerto. Siapkan tiga informasi berikut agar pembahasan awal langsung tepat sasaran.',
     preparationHeading: 'Tiga hal yang perlu disiapkan',
     preparationItems: [
         {

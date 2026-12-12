@@ -15,14 +15,21 @@ export const SITE_CONFIG = {
 } as const;
 
 export function buildWhatsAppMessage(context: WhatsAppContext): string {
+    const preparation = [
+        '',
+        'Masalah atau kebutuhan:',
+        'Sistem/perangkat yang sudah ada:',
+        'Jumlah pengguna/lokasi:',
+    ].join('\n');
+
     switch (context.type) {
         case 'solution':
-            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai solusi ${context.solutionName} untuk instansi atau usaha kami di ${SITE_CONFIG.serviceRegion}.`;
+            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai solusi ${context.solutionName} untuk perusahaan atau usaha kami di ${SITE_CONFIG.serviceRegion}.${preparation}`;
         case 'catalog':
-            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai item ${context.itemName} dari katalog Mohef Tech.`;
+            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai ${context.itemName} dari katalog Mohef Tech.${preparation}`;
         case 'general':
         default:
-            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai kebutuhan IT instansi atau usaha kami di ${SITE_CONFIG.serviceRegion}.`;
+            return `Halo Mohef Tech, saya ingin konsultasi gratis mengenai kebutuhan IT perusahaan atau usaha kami di ${SITE_CONFIG.serviceRegion}.${preparation}`;
     }
 }
 
