@@ -6,7 +6,6 @@ import { PAGE_META } from '../data/site-meta';
 import { SOLUTIONS } from '../data/solutions';
 import SegmentMarquee from '../components/SegmentMarquee.astro';
 import { PROCESS_STEPS } from '../data/process';
-import { REPO_GRID_ITEMS } from '../data/portfolio';
 import PortfolioShowcase from '../components/PortfolioShowcase.astro';
 import ProcessFramework from '../components/ProcessFramework.astro';
 import HeroObject from '../components/HeroObject.astro';
@@ -111,44 +110,7 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
         <h2 id="portofolio-heading" data-split-words>Karya yang Sudah Kami Bangun</h2>
       </div>
 
-      <div class="portfolio-layout">
-        <PortfolioShowcase />
-
-        <div class="portfolio-repo">
-          <p class="portfolio-repo__label">Repositori publik lainnya</p>
-          <ul class="portfolio-repo__list">
-            {REPO_GRID_ITEMS.map((repo) => (
-              <li>
-                <a
-                  class="portfolio-repo__link"
-                  href={repo.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span class="portfolio-repo__main">
-                    <span class="portfolio-repo__title">{repo.title}</span>
-                    <span class="portfolio-repo__desc">{repo.description}</span>
-                  </span>
-                  <span class="portfolio-repo__meta">
-                    <span class="portfolio-repo__lang">{repo.language}</span>
-                    <span aria-hidden="true">→</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p class="portfolio-repo__more">
-            <a
-              href="https://github.com/mohef-tech"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>Lihat semua di GitHub</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </div>
-      </div>
+      <PortfolioShowcase />
     </div>
   </section>
 </section>

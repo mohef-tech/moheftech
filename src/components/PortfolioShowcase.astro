@@ -7,9 +7,6 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
     {PORTFOLIO_ITEMS.map((item, index) => (
       <article class="portfolio-showcase__card" data-portfolio-card data-position={index}>
         <div class="portfolio-showcase__copy">
-          {item.badge && (
-            <p class="portfolio-showcase__badge">{item.badge}</p>
-          )}
           <p class="portfolio-showcase__category">{item.category}</p>
           <h3>{item.title}</h3>
           <p class="portfolio-showcase__headline">{item.headline}</p>
@@ -20,7 +17,7 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
           )}
         </div>
         <div class="portfolio-showcase__visual" aria-hidden="true">
-          {item.visual === 'app' && (
+          {index === 0 && (
             <svg viewBox="0 0 520 360">
               <rect x="30" y="34" width="460" height="292" rx="22" class="is-panel" />
               <path d="M30 92h460" class="is-line" />
@@ -33,7 +30,7 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
               <path d="m390 218 17 17 34-38" class="is-check" />
             </svg>
           )}
-          {item.visual === 'qr' && (
+          {index === 1 && (
             <svg viewBox="0 0 520 360">
               <rect x="168" y="18" width="184" height="324" rx="34" class="is-panel" />
               <rect x="196" y="58" width="128" height="128" rx="14" class="is-qr" />
@@ -43,7 +40,7 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
               <rect x="210" y="282" width="100" height="36" rx="18" class="is-bar" />
             </svg>
           )}
-          {item.visual === 'chart' && (
+          {index === 2 && (
             <svg viewBox="0 0 520 360">
               <rect x="30" y="34" width="460" height="292" rx="22" class="is-panel" />
               <path d="M78 282h364" class="is-line" />
@@ -52,63 +49,6 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
               <rect x="256" y="108" width="52" height="174" rx="10" class="is-bar" />
               <rect x="336" y="72" width="52" height="210" rx="10" class="is-soft" />
               <path d="M96 176 202 132l80-42 106-44" class="is-trend" />
-            </svg>
-          )}
-          {item.visual === 'clock' && (
-            <svg viewBox="0 0 520 360">
-              <circle cx="260" cy="180" r="132" class="is-panel" />
-              <circle cx="260" cy="180" r="132" class="is-ring" />
-              <path d="M260 180V92" class="is-check" />
-              <path d="M260 180l58 38" class="is-check" />
-              <circle cx="260" cy="180" r="11" class="is-dot" />
-              <circle cx="260" cy="76" r="8" class="is-dot" />
-              <circle cx="364" cy="180" r="8" class="is-dot" />
-              <circle cx="260" cy="284" r="8" class="is-dot" />
-              <circle cx="156" cy="180" r="8" class="is-dot" />
-            </svg>
-          )}
-          {item.visual === 'calendar' && (
-            <svg viewBox="0 0 520 360">
-              <rect x="86" y="52" width="348" height="256" rx="22" class="is-panel" />
-              <path d="M86 118h348" class="is-line" />
-              <rect x="150" y="72" width="14" height="24" rx="7" class="is-bar" />
-              <rect x="356" y="72" width="14" height="24" rx="7" class="is-bar" />
-              <rect x="118" y="142" width="88" height="58" rx="12" class="is-soft" />
-              <rect x="222" y="142" width="88" height="58" rx="12" class="is-bar" />
-              <rect x="326" y="142" width="88" height="58" rx="12" class="is-soft" />
-              <rect x="118" y="216" width="88" height="58" rx="12" class="is-soft" />
-              <rect x="222" y="216" width="88" height="58" rx="12" class="is-soft" />
-              <rect x="326" y="216" width="88" height="58" rx="12" class="is-bar" />
-            </svg>
-          )}
-          {item.visual === 'receipt' && (
-            <svg viewBox="0 0 520 360">
-              <rect x="180" y="30" width="160" height="300" rx="16" class="is-panel" />
-              <rect x="204" y="62" width="112" height="18" rx="9" class="is-bar" />
-              <rect x="204" y="100" width="112" height="12" rx="6" class="is-soft" />
-              <rect x="204" y="124" width="84" height="12" rx="6" class="is-soft" />
-              <rect x="204" y="148" width="112" height="12" rx="6" class="is-soft" />
-              <path d="M204 178h112" class="is-line" />
-              <rect x="204" y="196" width="70" height="14" rx="7" class="is-soft" />
-              <rect x="280" y="196" width="36" height="14" rx="7" class="is-bar" />
-              <rect x="204" y="238" width="6" height="56" class="is-qr-dark" />
-              <rect x="216" y="238" width="10" height="56" class="is-qr-dark" />
-              <rect x="232" y="238" width="4" height="56" class="is-qr-dark" />
-              <rect x="242" y="238" width="12" height="56" class="is-qr-dark" />
-              <rect x="260" y="238" width="6" height="56" class="is-qr-dark" />
-              <rect x="272" y="238" width="10" height="56" class="is-qr-dark" />
-              <rect x="288" y="238" width="4" height="56" class="is-qr-dark" />
-              <rect x="298" y="238" width="8" height="56" class="is-qr-dark" />
-            </svg>
-          )}
-          {item.visual === 'video' && (
-            <svg viewBox="0 0 520 360">
-              <rect x="56" y="52" width="408" height="236" rx="22" class="is-panel" />
-              <circle cx="260" cy="170" r="44" class="is-bar" />
-              <path d="M248 150l36 20-36 20z" class="is-qr" />
-              <rect x="56" y="306" width="408" height="14" rx="7" class="is-soft" />
-              <rect x="56" y="306" width="240" height="14" rx="7" class="is-bar" />
-              <circle cx="296" cy="313" r="12" class="is-dot" />
             </svg>
           )}
         </div>
