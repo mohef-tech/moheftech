@@ -134,15 +134,15 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
 ] as const;
 
 export const SOLUTION_BOUNDARY_SUMMARY = {
-    heading: 'Batas jelas antara perawatan sistem berjalan dan proyek pengadaan',
+    heading: 'Batas Layanan yang Jelas antara Perawatan Sistem Berjalan dan Proyek Pengadaan',
     description:
-        'Agar ruang lingkup kerja tidak tumpang tindih sejak awal konsultasi, pekerjaan perawatan rutin dipisahkan dari proyek pengadaan dan pemasangan perangkat.',
-    managedItTitle: '01 IT Terurus',
+        'Agar ruang lingkup pekerjaan terdefinisi dengan jelas sejak tahap konsultasi awal, layanan perawatan rutin dipisahkan secara tegas dari proyek pengadaan dan pemasangan perangkat.',
+    managedItTitle: 'IT Terurus',
     managedItScope:
-        'Merawat sistem dan perangkat yang sudah berjalan melalui helpdesk, maintenance, monitoring, backup, dan laporan rutin, tanpa pembelian paket perangkat baru.',
-    infrastructureTitle: '03 Infrastruktur & Perangkat',
+        'Perawatan sistem dan perangkat yang telah beroperasi, meliputi layanan helpdesk, pemeliharaan berkala, pemantauan sistem, pencadangan data, dan pelaporan rutin. Layanan ini tidak mencakup pembelian perangkat baru.',
+    infrastructureTitle: 'Infrastruktur & Perangkat',
     infrastructureScope:
-        'Menangani proyek pengadaan perangkat baru, pemasangan jaringan dan server, penggantian perangkat satu paket besar, serta penyiapan tata ruang bersama mitra.',
+        'Pengadaan perangkat baru, instalasi jaringan dan server, penggantian perangkat dalam satu paket, serta penyiapan tata ruang bersama mitra.',
 } as const;
 
 export function getSolutionBySlug(slug: string): SolutionGroup | undefined {
