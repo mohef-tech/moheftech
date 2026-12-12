@@ -37,6 +37,36 @@
     }
 }
 
+.page-header--band {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--neutral-50);
+}
+
+.page-header--band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(30rem 20rem at 88% 0%, rgb(99 164 255 / 0.3), transparent 70%),
+        radial-gradient(26rem 18rem at 8% 100%, rgb(0 86 210 / 0.14), transparent 70%);
+    animation: page-header-glow 26s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.page-header--band .container {
+    position: relative;
+}
+
+@keyframes page-header-glow {
+    from {
+        transform: translate3d(-2%, 1%, 0) scale(1);
+    }
+    to {
+        transform: translate3d(2%, -2%, 0) scale(1.07);
+    }
+}
+
 .page-header__stack,
 .section-head {
     display: flex;
