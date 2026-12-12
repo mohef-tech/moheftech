@@ -12,13 +12,26 @@ const notFoundWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
   description={PAGE_META.notFound.description}
   showClosingCta={false}
 >
-  <section class="page-section">
-    <div class="container-prose prose-stack">
-      <p class="eyebrow-text">Kesalahan 404 · Halaman tidak ditemukan</p>
-      <h1 data-split-words>Halaman yang Anda tuju tidak tersedia</h1>
-      <p data-lead class="editorial-row__summary">
-        Tautan yang Anda buka mungkin sudah dipindahkan atau alamatnya tidak sesuai. Anda dapat kembali ke beranda atau langsung memulai konsultasi melalui WhatsApp.
-      </p>
+  <section class="page-section not-found">
+    <div class="container-prose not-found__inner">
+      <div class="not-found__visual" aria-hidden="true">
+        <span class="not-found__code">404</span>
+        <svg class="not-found__route" viewBox="0 0 320 72" focusable="false">
+          <path d="M8 56 H116 L148 24 H204" />
+          <path class="not-found__route-break" d="M226 24 H312" />
+          <circle cx="8" cy="56" r="5" />
+          <circle cx="204" cy="24" r="5" />
+          <path class="not-found__route-x" d="M236 14 L256 34 M256 14 L236 34" />
+        </svg>
+      </div>
+
+      <div class="not-found__copy">
+        <p class="eyebrow-text">Kesalahan 404</p>
+        <h1>Halaman tidak ditemukan</h1>
+        <p data-lead class="editorial-row__summary">
+          Tautan yang Anda buka mungkin sudah dipindahkan atau alamatnya tidak sesuai.
+        </p>
+      </div>
 
       <div class="not-found-actions">
         <a
@@ -37,6 +50,116 @@ const notFoundWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
           <span>Kembali ke Beranda</span>
         </a>
       </div>
+
+      <nav class="not-found__links" aria-label="Halaman lain di Mohef Tech">
+        <p>Atau lanjut ke halaman berikut:</p>
+        <ul>
+          <li><a href="/solusi">Solusi</a></li>
+          <li><a href="/katalog">Katalog</a></li>
+          <li><a href="/kontak">Kontak</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 </Layout>
+
+<style>
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .not-found__visual {
+    inline-size: 100%;
+    padding-block-end: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .not-found__code {
+    display: block;
+    color: var(--brand-navy-900);
+    font-size: clamp(4.5rem, 3.5rem + 8vw, 8rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .not-found__route {
+    display: block;
+    inline-size: min(100%, 20rem);
+    block-size: auto;
+    margin-block-start: var(--space-4);
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .not-found__route circle {
+    fill: var(--neutral-0);
+  }
+
+  .not-found__route-break {
+    stroke: var(--border-control);
+    stroke-dasharray: 2 10;
+  }
+
+  .not-found__route-x {
+    stroke: var(--brand-navy-900);
+  }
+
+  .not-found__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .not-found__links {
+    inline-size: 100%;
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .not-found__links p {
+    color: var(--text-secondary);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+  }
+
+  .not-found__links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-block-start: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .not-found__links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--link-default);
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-ui);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+
+  .not-found__links a:hover {
+    color: var(--link-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .not-found__links a {
+      transition: none;
+    }
+  }
+</style>
