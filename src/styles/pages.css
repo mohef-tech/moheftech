@@ -1883,6 +1883,12 @@ html[data-reveal-ready] .reveal.is-visible {
     background: #050b14;
     color: var(--neutral-0);
 }
+
+.portfolio-section .container-wide {
+    max-inline-size: 84rem;
+    inline-size: calc(100% - 5rem);
+    padding-inline: 0;
+}
 .portfolio-section .eyebrow-text,
 .portfolio-section .section-note { color: #9cc8ff; }
 .portfolio-showcase {
