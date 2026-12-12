@@ -71,10 +71,10 @@ import { PROCESS_STEPS } from '../data/process';
     const pills = [...root.querySelectorAll('[data-process-pill]')];
     const panels = [...root.querySelectorAll('[data-process-panel]')];
     let active = 0;
-    const show = (next) => {
+    const show = (next: number) => {
       active = (next + panels.length) % panels.length;
       pills.forEach((pill, index) => pill.setAttribute('aria-selected', String(index === active)));
-      panels.forEach((panel, index) => { panel.hidden = index !== active; });
+      panels.forEach((panel, index) => { (panel as HTMLElement).hidden = index !== active; });
     };
     pills.forEach((pill, index) => pill.addEventListener('click', () => show(index)));
     root.querySelector('[data-process-prev]')?.addEventListener('click', () => show(active - 1));

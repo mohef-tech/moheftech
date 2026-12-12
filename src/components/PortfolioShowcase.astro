@@ -65,7 +65,7 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
     root.querySelector('[data-portfolio-next]')?.addEventListener('click', () => {
       active = (active + 1) % cards.length;
       cards.forEach((card, index) => {
-        card.dataset.position = String((index - active + cards.length) % cards.length);
+        (card as HTMLElement).dataset.position = String((index - active + cards.length) % cards.length);
       });
     });
     const observer = new IntersectionObserver((entries) => {

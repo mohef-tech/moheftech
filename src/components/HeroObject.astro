@@ -3,8 +3,7 @@
 </div>
 
 <script>
-  // @ts-ignore - Three.js dimuat sebagai modul lokal agar hero tetap ringan dan tanpa instalasi tambahan.
-  import * as THREE from '../vendor/three.module.js';
+  import * as THREE from 'three';
 
   const canvas = document.getElementById('hero-object-canvas');
 
@@ -134,7 +133,7 @@
       connectorGeometry,
       new THREE.LineDashedMaterial({ color: 0x63a4ff, dashSize: 0.09, gapSize: 0.09, transparent: true, opacity: 0.65 }),
     ));
-    root.children[root.children.length - 1].computeLineDistances();
+    (root.children[root.children.length - 1] as THREE.Line).computeLineDistances();
 
     const resize = () => {
       const width = canvas.clientWidth || 560;
