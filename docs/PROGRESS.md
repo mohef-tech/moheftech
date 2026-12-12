@@ -1,7 +1,8 @@
 # Progress — Web Company Profile B2B Mohef Tech (v1)
 
 ## Status Saat Ini
-- **Fase:** `docs/DESIGN_DIRECTION.md` v1 **Final / Terkunci** (Langkah 1, 2, dan 3 selesai). Belum masuk pemilihan tech stack maupun penulisan kode.
+- **Fase (diperbarui 2026-12-13):** implementasi berjalan. Astro + TypeScript statis, lokal di Mac (`localhost:4321`), belum deploy Cloudflare — deploy hanya setelah final. Homepage sudah dirombak (hero gelap + objek Three.js tiga lapis, Solusi tiga kolom hover biru, Segmentasi marquee chip, Proses pill-card ala KOTA, Portofolio stacked card ala KOTA, CTA/footer baru, pembeda tiap sesi). Halaman Kontak dihapus 2026-12-12. Perbaikan teknis audit 2026-12-13: struktur HTML Beranda dibetulkan, reduced-motion dihormati Lenis/reveal, kontras nomor Solusi + fokus keyboard diperbaiki, logo SVG jadi satu sprite. Versi mobile masih ditahan (belum dikerjakan, rencana bottom navbar melayang). Motion dipertahankan atas keputusan pemilik meski dial awal MOTION 1; portofolio demo AI adalah pengecualian sadar dari PRD v1.
+- **Fase awal (riwayat):** `docs/DESIGN_DIRECTION.md` v1 **Final / Terkunci** (Langkah 1, 2, dan 3 selesai).
 - **Sumber Kebenaran:** `docs/PRD-v1.md` (Final v1), `docs/DESIGN_DIRECTION.md` (Final v1), dan aset identitas di `docs/brand/` (`logo-mockup.jpg`, `mokap_logo.txt`).
 
 ## Langkah Selesai

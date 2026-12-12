@@ -972,7 +972,12 @@ html[data-reveal-ready] .reveal.is-visible {
 
 .solution-column:hover .solution-column__number,
 .solution-column:focus-within .solution-column__number {
-    color: var(--brand-blue-300);
+    /* #d6e8ff di atas biru hover: kontras 5,16:1 (sebelumnya #63a4ff hanya 2,54:1) */
+    color: #d6e8ff;
+}
+
+.solution-column :focus-visible {
+    outline-color: var(--neutral-0);
 }
 
 .solution-column:hover h3,
@@ -1753,7 +1758,7 @@ html[data-reveal-ready] .reveal.is-visible {
 .process-section {
     position: relative;
     overflow: clip;
-    padding-block-end: var(--space-24);
+    padding-block-end: 0;
     background:
         radial-gradient(46rem 30rem at 84% 22%, rgb(0 86 210 / 0.72), transparent 66%),
         radial-gradient(40rem 28rem at 8% 92%, rgb(0 190 255 / 0.52), transparent 68%),
@@ -1880,6 +1885,7 @@ html[data-reveal-ready] .reveal.is-visible {
 /* Portofolio: konsep KOTA Our Results */
 .portfolio-section {
     overflow: clip;
+    margin-block-end: var(--space-24);
     background: #050b14;
     color: var(--neutral-0);
 }
