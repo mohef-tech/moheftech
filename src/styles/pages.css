@@ -2050,3 +2050,90 @@ html[data-reveal-ready] .reveal.is-visible {
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
 }
+
+/* Portofolio 13 karya: tumpukan 3 tampil berputar + modal Semua Karya (2026-12-13) */
+.portfolio-showcase__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-6);
+}
+.portfolio-showcase__count { margin: 0; color: #9cc8ff; font-size: 0.9375rem; }
+.portfolio-showcase__all {
+    padding: 0.7rem 1.4rem;
+    border: 1px solid rgb(156 200 255 / 0.45);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--neutral-0);
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+.portfolio-showcase__all:hover { background: rgb(0 86 210 / 0.25); }
+.portfolio-showcase__card:not([data-position="0"]):not([data-position="1"]):not([data-position="2"]) {
+    z-index: 0;
+    transform: translateX(-3.5rem) scale(0.97);
+    opacity: 0;
+    pointer-events: none;
+}
+.portfolio-showcase__card.is-leaving {
+    z-index: 5;
+    transform: translateX(4.5rem);
+    opacity: 0;
+    transition: transform 320ms var(--motion-ease), opacity 320ms var(--motion-ease);
+}
+.portfolio-showcase__visual svg { inline-size: min(100%, 26rem); }
+.portfolio-modal {
+    inline-size: min(62rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgb(156 200 255 / 0.35);
+    border-radius: 1.5rem;
+    background: #050b14;
+    color: var(--neutral-0);
+    padding: var(--space-8);
+}
+.portfolio-modal::backdrop { background: rgb(3 8 16 / 0.88); }
+.portfolio-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: var(--space-6);
+}
+.portfolio-modal__head h3 { margin: 0; font-size: 1.75rem; }
+.portfolio-modal__close {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid rgb(156 200 255 / 0.45);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--neutral-0);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.portfolio-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--space-4);
+}
+.portfolio-modal__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 1px solid rgb(156 200 255 / 0.22);
+    border-radius: 1rem;
+    background: #0a1626;
+    color: var(--neutral-0);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.portfolio-modal__item:hover { border-color: var(--brand-blue-600); background: #0d2138; }
+.portfolio-modal__item svg { inline-size: 4.5rem; block-size: auto; }
+.portfolio-modal__category { color: #9cc8ff; font-size: 0.6875rem; font-weight: var(--font-weight-bold); letter-spacing: 0.12em; text-transform: uppercase; }
+.portfolio-modal__title { font-size: 1.0625rem; font-weight: var(--font-weight-bold); }
+.portfolio-modal__headline { color: #c9dcf5; font-size: 0.875rem; line-height: 1.5; }
