@@ -1932,10 +1932,10 @@ html[data-reveal-ready] .reveal.is-visible {
 .portfolio-showcase__visual .is-qr { fill: #eaf3ff; }
 .portfolio-showcase__visual .is-qr-dark { fill: #071426; }
 .portfolio-showcase__visual .is-trend { fill: none; stroke: #071426; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.portfolio-showcase__next {
+.portfolio-showcase__next,
+.portfolio-showcase__prev {
     position: absolute;
     z-index: 4;
-    inset-inline-end: var(--space-8);
     inset-block-end: var(--space-8);
     inline-size: 3.75rem;
     block-size: 3.75rem;
@@ -1945,6 +1945,16 @@ html[data-reveal-ready] .reveal.is-visible {
     color: var(--neutral-0);
     font-size: 1.5rem;
     cursor: pointer;
+}
+.portfolio-showcase__next { inset-inline-end: var(--space-8); }
+.portfolio-showcase__prev { inset-inline-end: calc(var(--space-8) + 4.75rem); }
+.portfolio-showcase__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 @media (min-width: 64rem) {
     .portfolio-showcase__card { grid-template-columns: 0.9fr 1.1fr; }

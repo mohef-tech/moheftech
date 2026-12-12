@@ -54,20 +54,29 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
         </div>
       </article>
     ))}
+    <button type="button" class="portfolio-showcase__prev" data-portfolio-prev aria-label="Karya sebelumnya">←</button>
     <button type="button" class="portfolio-showcase__next" data-portfolio-next aria-label="Karya berikutnya">→</button>
   </div>
+  <p class="portfolio-showcase__status" data-portfolio-status aria-live="polite">Karya 1 dari {PORTFOLIO_ITEMS.length}</p>
 </div>
 
 <script>
   document.querySelectorAll('[data-portfolio-showcase]').forEach((root) => {
     const cards = [...root.querySelectorAll('[data-portfolio-card]')];
+    const status = root.querySelector('[data-portfolio-status]');
     let active = 0;
-    root.querySelector('[data-portfolio-next]')?.addEventListener('click', () => {
-      active = (active + 1) % cards.length;
+    const render = () => {
       cards.forEach((card, index) => {
         (card as HTMLElement).dataset.position = String((index - active + cards.length) % cards.length);
       });
-    });
+      if (status) status.textContent = 'Karya ' + (active + 1) + ' dari ' + cards.length;
+    };
+    const go = (step: number) => {
+      active = (active + step + cards.length) % cards.length;
+      render();
+    };
+    root.querySelector('[data-portfolio-prev]')?.addEventListener('click', () => go(-1));
+    root.querySelector('[data-portfolio-next]')?.addEventListener('click', () => go(1));
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => root.classList.toggle('is-visible', entry.isIntersecting));
     }, { threshold: 0.18 });

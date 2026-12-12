@@ -8,9 +8,12 @@ import { PROCESS_STEPS } from '../data/process';
       <button
         type="button"
         role="tab"
+        id={`process-tab-${index}`}
+        aria-controls={`process-panel-${index}`}
         class="process-framework__pill"
         data-process-pill
         aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
       >
         <span>0{step.stepOrder}</span> {step.title}
       </button>
@@ -22,7 +25,7 @@ import { PROCESS_STEPS } from '../data/process';
 
     <div class="process-framework__card">
       {PROCESS_STEPS.map((step, index) => (
-        <article class="process-framework__panel" data-process-panel hidden={index !== 0}>
+        <article class="process-framework__panel" data-process-panel hidden={index !== 0} role="tabpanel" id={`process-panel-${index}`} aria-labelledby={`process-tab-${index}`} tabindex="0">
           <div class="process-framework__visual" aria-hidden="true">
             {index === 0 && (
               <svg viewBox="0 0 400 320">
@@ -68,16 +71,31 @@ import { PROCESS_STEPS } from '../data/process';
 
 <script>
   document.querySelectorAll('[data-process-framework]').forEach((root) => {
-    const pills = [...root.querySelectorAll('[data-process-pill]')];
-    const panels = [...root.querySelectorAll('[data-process-panel]')];
+    const pills = [...root.querySelectorAll<HTMLElement>('[data-process-pill]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-process-panel]')];
     let active = 0;
-    const show = (next: number) => {
+    const show = (next: number, focusTab = false) => {
       active = (next + panels.length) % panels.length;
-      pills.forEach((pill, index) => pill.setAttribute('aria-selected', String(index === active)));
-      panels.forEach((panel, index) => { (panel as HTMLElement).hidden = index !== active; });
+      pills.forEach((pill, index) => {
+        pill.setAttribute('aria-selected', String(index === active));
+        pill.tabIndex = index === active ? 0 : -1;
+      });
+      panels.forEach((panel, index) => { panel.hidden = index !== active; });
+      if (focusTab) {
+        const tab = pills[active];
+        if (tab) tab.focus();
+      }
     };
     pills.forEach((pill, index) => pill.addEventListener('click', () => show(index)));
+    pills.forEach((pill) => pill.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      if (key === 'ArrowRight') { event.preventDefault(); show(active + 1, true); }
+      else if (key === 'ArrowLeft') { event.preventDefault(); show(active - 1, true); }
+      else if (key === 'Home') { event.preventDefault(); show(0, true); }
+      else if (key === 'End') { event.preventDefault(); show(pills.length - 1, true); }
+    }));
     root.querySelector('[data-process-prev]')?.addEventListener('click', () => show(active - 1));
     root.querySelector('[data-process-next]')?.addEventListener('click', () => show(active + 1));
+    show(0);
   });
 </script>
