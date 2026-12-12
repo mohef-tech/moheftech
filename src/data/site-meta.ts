@@ -12,7 +12,6 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
     { label: 'Solusi', href: '/solusi' },
     { label: 'Katalog', href: '/katalog' },
     { label: 'Tentang', href: '/tentang' },
-    { label: 'Kontak', href: '/kontak' },
 ] as const;
 
 export const FOOTER_SITEMAP_ITEMS: readonly NavItem[] = [
@@ -20,7 +19,6 @@ export const FOOTER_SITEMAP_ITEMS: readonly NavItem[] = [
     { label: 'Solusi', href: '/solusi' },
     { label: 'Katalog', href: '/katalog' },
     { label: 'Tentang', href: '/tentang' },
-    { label: 'Kontak', href: '/kontak' },
 ] as const;
 
 export const PAGE_META = {
@@ -44,11 +42,6 @@ export const PAGE_META = {
         description:
             'Mohef Tech adalah konsultan dan penyedia layanan IT di Mojokerto dengan batas layanan, cara kerja, dan tanggung jawab yang disepakati sejak awal.',
     },
-    contact: {
-        title: 'Kontak Konsultasi Gratis | Mohef Tech Mojokerto',
-        description:
-            'Mulai konsultasi gratis kebutuhan IT perusahaan atau usahamu di Mojokerto langsung melalui WhatsApp Mohef Tech.',
-    },
     notFound: {
         title: 'Halaman Tidak Ditemukan | Mohef Tech',
         description:
@@ -69,27 +62,3 @@ export const ABOUT_CONTENT = {
         'Layanan diarahkan untuk kebutuhan IT pada lima bidang berikut di wilayah Mojokerto.',
 } as const;
 
-export const CONTACT_CONTENT = {
-    eyebrow: 'Kontak · Mojokerto',
-    headline: 'Ceritakan kebutuhan IT perusahaan atau usahamu',
-    intro:
-        'Wilayah layanan tahap awal berfokus di Mojokerto. Siapkan tiga informasi berikut agar pembahasan awal langsung tepat sasaran.',
-    preparationHeading: 'Tiga hal yang perlu disiapkan',
-    preparationItems: [
-        {
-            title: 'Masalah atau kendala yang sedang dihadapi',
-            detail:
-                'Jelaskan gangguan perangkat, kebutuhan pencatatan aplikasi, atau rencana penyiapan jaringan dan ruangan yang ingin ditangani.',
-        },
-        {
-            title: 'Sistem atau perangkat yang sudah ada',
-            detail:
-                'Sebutkan perangkat komputer, server, jaringan, atau aplikasi yang saat ini sudah dipakai di lokasi Anda.',
-        },
-        {
-            title: 'Jumlah pengguna atau lokasi',
-            detail:
-                'Sampaikan perkiraan jumlah pengguna, jumlah unit perangkat, atau berapa ruangan maupun titik lokasi yang terlibat.',
-        },
-    ],
-} as const;
