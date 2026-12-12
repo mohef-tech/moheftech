@@ -2033,8 +2033,6 @@ html[data-reveal-ready] .reveal.is-visible {
 }
 .site-footer__trust strong { display: block; color: var(--neutral-0); }
 .site-footer__trust span { display: block; margin-block-start: var(--space-2); color: #9cc8ff; font-size: 0.9375rem; line-height: 1.5; }
-.site-footer__grid { grid-template-columns: 1.4fr 0.8fr 0.9fr 1.3fr !important; }
-.site-footer__label--spaced { margin-block-start: var(--space-8); }
 .site-footer__pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .site-footer__pills span,
 .site-footer__pills a {

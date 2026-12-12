@@ -396,6 +396,12 @@
     padding-block-end: var(--space-8);
 }
 
+.site-footer .container-wide {
+    max-inline-size: 84rem;
+    inline-size: calc(100% - 5rem);
+    padding-inline: 0;
+}
+
 @media (min-width: 64rem) {
     .site-footer {
         padding-block-start: var(--space-16);
@@ -411,7 +417,7 @@
 
 @media (min-width: 64rem) {
     .site-footer__grid {
-        grid-template-columns: 1.4fr 1fr 1fr;
+        grid-template-columns: 1.4fr 0.8fr 0.9fr 1.1fr 0.8fr;
         gap: var(--space-12);
     }
 }
