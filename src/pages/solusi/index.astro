@@ -60,6 +60,22 @@ import { SOLUTIONS, SOLUTION_BOUNDARY_SUMMARY } from '../../data/solutions';
 
         <div class="boundary-compare-grid">
           <div class="boundary-col boundary-col--light">
+            <div class="boundary-col__geo" aria-hidden="true">
+              <svg viewBox="0 0 480 240" fill="none" preserveAspectRatio="xMaxYMax slice" focusable="false">
+                <line x1="120" y1="178" x2="480" y2="178" stroke="currentColor" stroke-width="1" stroke-opacity="0.07" />
+                <line x1="376" y1="0" x2="376" y2="240" stroke="currentColor" stroke-width="1" stroke-opacity="0.07" />
+                <line x1="236" y1="38" x2="460" y2="262" stroke="currentColor" stroke-width="1" stroke-opacity="0.06" stroke-dasharray="3 5" />
+                <circle cx="376" cy="178" r="196" stroke="currentColor" stroke-width="1" stroke-opacity="0.06" />
+                <circle cx="376" cy="178" r="150" stroke="currentColor" stroke-width="1" stroke-opacity="0.08" />
+                <circle cx="376" cy="178" r="106" stroke="currentColor" stroke-width="1" stroke-opacity="0.11" />
+                <circle cx="376" cy="178" r="66" stroke="currentColor" stroke-width="1" stroke-opacity="0.14" />
+                <circle cx="376" cy="178" r="32" stroke="currentColor" stroke-width="1" stroke-opacity="0.16" />
+                <path d="M 433.2 145 A 66 66 0 0 1 430.1 215.9" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.24" stroke-linecap="round" />
+                <circle cx="376" cy="178" r="2.5" fill="currentColor" fill-opacity="0.25" />
+                <circle cx="435.8" cy="205.9" r="7" stroke="currentColor" stroke-width="1" stroke-opacity="0.2" />
+                <circle cx="435.8" cy="205.9" r="3" fill="currentColor" fill-opacity="0.58" />
+              </svg>
+            </div>
             <h3>{SOLUTION_BOUNDARY_SUMMARY.managedItTitle}</h3>
             <p class="editorial-row__summary">
               {SOLUTION_BOUNDARY_SUMMARY.managedItScope}
@@ -67,6 +83,19 @@ import { SOLUTIONS, SOLUTION_BOUNDARY_SUMMARY } from '../../data/solutions';
           </div>
 
           <div class="boundary-col boundary-col--dark">
+            <div class="boundary-col__geo" aria-hidden="true">
+              <svg viewBox="0 0 480 240" fill="none" preserveAspectRatio="xMaxYMax slice" focusable="false">
+                <path d="M180 224 L460 62 M230 240 L480 96 M160 120 L460 293 M240 48 L480 186" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.055" />
+                <path d="M332.6 0 V240 M388 0 V240 M443.4 0 V240" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.045" />
+                <path d="M388 88 V152 M332.6 184 L388 152 L443.4 184" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.08" stroke-dasharray="3 4" />
+                <polygon points="388,88 443.4,120 443.4,184 388,216 332.6,184 332.6,120" stroke="#63A4FF" stroke-width="1.1" stroke-opacity="0.22" />
+                <path d="M332.6 120 L388 152 L443.4 120 M388 152 V216" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.18" />
+                <path d="M332.6 152 L388 184 L443.4 152" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.14" />
+                <polygon points="388,118 417.4,135 417.4,169 388,186 358.6,169 358.6,135" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.13" />
+                <circle cx="443.4" cy="184" r="7" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.24" />
+                <circle cx="443.4" cy="184" r="3" fill="#63A4FF" fill-opacity="0.72" />
+              </svg>
+            </div>
             <h3>{SOLUTION_BOUNDARY_SUMMARY.infrastructureTitle}</h3>
             <p class="editorial-row__summary">
               {SOLUTION_BOUNDARY_SUMMARY.infrastructureScope}
