@@ -10,6 +10,7 @@ import Header from './Header.astro';
 import ClosingCtaBand from './ClosingCtaBand.astro';
 import BrandLogoSprite from './BrandLogoSprite.astro';
 import Footer from './Footer.astro';
+import MobileBottomNav from './MobileBottomNav.astro';
 
 interface Props {
   title: string;
@@ -34,7 +35,7 @@ const currentPath = Astro.url.pathname;
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -57,6 +58,7 @@ const currentPath = Astro.url.pathname;
       }
     </main>
     <Footer />
+    <MobileBottomNav currentPath={currentPath} whatsappContext={closingCtaContext} />
     <script>
       import Lenis from 'lenis';
       import { animate, inView, stagger } from 'motion';

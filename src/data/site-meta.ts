@@ -51,11 +51,11 @@ export const PAGE_META = {
 
 export const ABOUT_CONTENT = {
     eyebrow: 'Tentang Mohef Tech · Mojokerto',
-    headline: 'Konsultan dan layanan IT untuk perusahaan dan usaha di Mojokerto',
+    headline: 'Satu pintu untuk persoalan IT perusahaan atau usaha Anda',
     paragraphs: [
-        'Mohef Tech berbasis di Mojokerto dan membantu perusahaan serta usaha menangani kebutuhan IT dalam satu pintu.',
+        'Mohef Tech berbasis di Mojokerto, berawal dari servis laptop, PC, dan printer, lalu berkembang ke pembangunan software, database, dan integrasi AI. Sekarang perusahaan dan usaha bisa menangani kebutuhan IT-nya dalam satu pintu.',
         'Pekerjaan dibagi menjadi tiga jalur sejajar: merawat sistem yang sudah berjalan, membangun software dan AI, serta menyiapkan infrastruktur dan perangkat. Pembagian ini membuat batas perawatan rutin, pengembangan, dan proyek pemasangan jelas sejak konsultasi.',
-        'Setiap pekerjaan dimulai dari masalah yang dihadapi, dilanjutkan pemetaan kondisi atau alur kerja, lalu ruang lingkup dan batas tanggung jawab disepakati sebelum pengerjaan. Hasilnya diuji bersama pengguna dan diserahterimakan dengan catatan yang jelas.',
+        'Setiap pekerjaan dimulai dari masalah yang dihadapi, dilanjutkan pemetaan kondisi atau alur kerja, lalu ruang lingkup dan batas tanggung jawab disepakati sebelum pengerjaan. Hasilnya diuji bersama pengguna dan diserahterimakan dengan catatan yang jelas. Sebagian karya yang sudah dibangun dapat dilihat pada Portofolio di Beranda.',
     ],
     segmentsHeading: 'Fokus segmen tahap awal',
     segmentsIntro:

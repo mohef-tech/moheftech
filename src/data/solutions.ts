@@ -47,24 +47,22 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         boundaryNote:
             'Untuk sistem yang sudah ada, bukan pengadaan paket perangkat baru.',
         benefitHeadline:
-            'Sistem yang sudah berjalan tetap terawat',
+            'Sistem yang sudah berjalan tetap dirawat',
         introParagraph:
             'Layanan langganan untuk perusahaan dan usaha yang sudah memiliki perangkat atau jaringan aktif, tetapi membutuhkan bantuan teknis rutin untuk merawat, memantau, dan menangani kendala harian dengan jadwal serta ruang lingkup yang disepakati.',
         workScopes: [
-            'Helpdesk, yaitu pencatatan dan penanganan kendala teknis pengguna sehari-hari pada komputer kerja, aplikasi kantor, printer, dan koneksi jaringan.',
-            'Maintenance atau perawatan berkala untuk pembersihan sistem, pembaruan perangkat lunak, dan pengecekan kesehatan perangkat keras.',
-            'Monitoring atau pemantauan kondisi server, jaringan lokal, dan layanan penting sesuai akses yang diberikan agar gangguan diketahui lebih awal.',
-            'Backup atau pencadangan data rutin serta pengujian pemulihan berkas penting sesuai jadwal, media penyimpanan, dan batas tanggung jawab data yang disepakati.',
-            'Laporan kondisi perangkat dan catatan pekerjaan perawatan sebagai bahan evaluasi.',
+            'Helpdesk: pencatatan dan penanganan kendala harian pada komputer kerja, aplikasi kantor, printer, dan jaringan.',
+            'Perawatan berkala: pembersihan sistem, pembaruan perangkat lunak, dan pengecekan kesehatan perangkat.',
+            'Pemantauan server, jaringan lokal, dan layanan penting sesuai akses yang diberikan, agar gangguan diketahui lebih awal.',
+            'Pencadangan data rutin dan pengujian pemulihan berkas penting, sesuai jadwal dan media penyimpanan yang disepakati.',
+            'Laporan kondisi perangkat dan catatan pekerjaan sebagai bahan evaluasi.',
         ],
         boundaryRule: {
-            title: 'Batas tanggung jawab perangkat pada IT Terurus',
+            title: 'Batasnya jelas sejak awal',
             points: [
-                'Layanan ini mencakup pekerjaan perawatan atau maintenance saja, tanpa janji SLA.',
-                'Biaya pembelian maupun penggantian unit perangkat tidak termasuk dalam langganan perawatan.',
-                'Perangkat yang rusak karena faktor umur pakai atau riwayat pemakaian tidak jelas bukan tanggung jawab penggantian Mohef Tech; klien membeli perangkat penggantinya dan Mohef Tech melanjutkan perawatannya.',
-                'Perangkat dengan riwayat pemakaian yang tidak jelas akan dicek atau disurvei terlebih dahulu sebelum diputuskan layak masuk perawatan atau harus diganti.',
-                'Pemasangan dan konfigurasi perangkat pengganti satuan termasuk cakupan perawatan (biaya unit perangkat tetap tanggungan klien), sedangkan penggantian satu paket besar sekaligus masuk proyek kelompok 03 Infrastruktur dan Perangkat.',
+                'Langganan ini untuk perawatan sistem yang sudah berjalan. Pembelian atau penggantian unit perangkat tidak termasuk di dalamnya.',
+                'Perangkat yang riwayat pemakaiannya tidak jelas dicek dulu sebelum diputuskan layak dirawat atau perlu diganti. Bila perlu diganti, unitnya dibeli klien dan perawatannya kami lanjutkan.',
+                'Pemasangan perangkat pengganti satuan termasuk cakupan perawatan. Penggantian satu paket besar masuk proyek Infrastruktur & Perangkat.',
             ],
         },
     },
@@ -80,7 +78,7 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         boundaryNote:
             'Ruang lingkup, data, dan hasil pengujian disepakati sebelum dipakai.',
         benefitHeadline:
-            'Software mengikuti cara kerja perusahaan atau usahamu',
+            'Software mengikuti cara kerja perusahaan atau usaha Anda',
         introParagraph:
             'Kami membangun aplikasi, menata database sebagai tempat data tersimpan dan dicari kembali, mengintegrasikan asisten AI, serta mengotomasi pencatatan agar data yang tersebar menjadi rapi.',
         workScopes: [
@@ -103,7 +101,7 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
         boundaryNote:
             'Untuk proyek baru atau penggantian satu paket besar.',
         benefitHeadline:
-            'Perangkat dan jaringan siap dipakai sejak awal',
+            'Pengadaan Perangkat kami siapkan, Anda tinggal pakai',
         introParagraph:
             'Layanan berbasis proyek untuk menyiapkan infrastruktur IT dari awal, memperluas jaringan kantor, atau mengganti perangkat kerja dalam satu paket pengadaan dan pemasangan sesuai ruang lingkup yang disepakati.',
         workScopes: [
@@ -114,29 +112,29 @@ export const SOLUTIONS: readonly SolutionGroup[] = [
             'Perencanaan tata ruang dan visualisasi desain 3D untuk menyiapkan penempatan meja kerja, jalur kabel, dan titik perangkat sebelum pemasangan dimulai.',
         ],
         boundaryRule: {
-            title: 'Garis batas antara kelompok 03 dan kelompok 01',
+            title: 'Setelah pemasangan, perawatan dapat dilanjutkan',
             points: [
-                'Kelompok 03 menangani proyek pengadaan perangkat baru, pemasangan awal, penataan jaringan baru, serta penggantian perangkat satu paket besar sekaligus.',
-                'Setelah proyek pemasangan selesai dan diserahterimakan, perawatan rutin jangka panjang dapat dilanjutkan melalui layanan langganan kelompok 01 IT Terurus.',
+                'Infrastruktur & Perangkat menangani pengadaan perangkat baru, pemasangan awal, penataan jaringan baru, dan penggantian perangkat dalam satu paket besar.',
+                'Setelah pemasangan selesai dan diserahterimakan, perawatan rutin dapat dilanjutkan melalui langganan IT Terurus.',
             ],
         },
         collaborationNote: {
-            heading: 'Pembagian peran pada kolaborasi desain ruang 3D',
+            heading: 'Desain ruang 3D dikerjakan bersama mitra',
             summary:
-                'Untuk kebutuhan penataan ruangan yang menggabungkan pekerjaan fisik ruangan dan perangkat teknologi, pengerjaan dilakukan melalui kolaborasi terbuka dengan pembagian tanggung jawab yang terpisah.',
+                'Bila penataan ruangan dan perangkat teknologi dikerjakan sekaligus, kami berkolaborasi terbuka dengan mitra tata ruang. Tanggung jawabnya jelas terpisah.',
             mohefResponsibility:
-                'Mohef Tech bertanggung jawab atas perencanaan titik jaringan, instalasi perangkat keras, dan penyiapan infrastruktur IT sesuai ruang lingkup proyek yang disepakati.',
+                'Mohef Tech mengurus titik jaringan, instalasi perangkat, dan penyiapan infrastruktur IT sesuai ruang lingkup yang disepakati.',
             partnerResponsibility:
-                'Mitra tata ruang bertanggung jawab atas perencanaan tata letak ruangan dan pemodelan desain ruang 3D.',
+                'Mitra tata ruang mengurus tata letak ruangan dan desain ruang 3D-nya.',
             attributionText: 'Didukung mitra tata ruang.',
         },
     },
 ] as const;
 
 export const SOLUTION_BOUNDARY_SUMMARY = {
-    heading: 'Batas Layanan yang Jelas antara Perawatan Sistem Berjalan dan Proyek Pengadaan',
+    heading: 'Dirawat, atau dibangun baru?',
     description:
-        'Agar ruang lingkup pekerjaan terdefinisi dengan jelas sejak tahap konsultasi awal, layanan perawatan rutin dipisahkan secara tegas dari proyek pengadaan dan pemasangan perangkat.',
+        'Sistem yang sudah berjalan dirawat lewat IT Terurus. Pengadaan dan pemasangan baru dikerjakan sebagai proyek Infrastruktur & Perangkat.',
     managedItTitle: 'IT Terurus',
     managedItScope:
         'Perawatan sistem dan perangkat yang telah beroperasi, meliputi layanan helpdesk, pemeliharaan berkala, pemantauan sistem, pencadangan data, dan pelaporan rutin. Layanan ini tidak mencakup pembelian perangkat baru.',

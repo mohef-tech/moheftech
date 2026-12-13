@@ -27,24 +27,27 @@ const SILHOUETTES: Record<string, string> = {
     </button>
   </div>
   <div class="portfolio-showcase__stack">
-    {PORTFOLIO_ITEMS.map((item, index) => (
-      <article class="portfolio-showcase__card" data-portfolio-card data-position={index} aria-hidden={index > 0 ? 'true' : undefined}>
-        <div class="portfolio-showcase__copy">
-          <p class="portfolio-showcase__category">{item.category}</p>
-          <h3>{item.title}</h3>
-          <p class="portfolio-showcase__headline">{item.headline}</p>
-          {item.href && (
-            <a class="portfolio-showcase__link" href={item.href} target="_blank" rel="noreferrer" tabindex={index > 0 ? -1 : undefined}>
-              {item.hrefLabel} <span aria-hidden="true">→</span>
-            </a>
-          )}
-        </div>
-        <div class="portfolio-showcase__visual" aria-hidden="true">
-          <svg viewBox="0 0 120 104" set:html={SILHOUETTES[item.silhouette]} />
-        </div>
-      </article>
-    ))}
+    <div class="portfolio-showcase__cards">
+      {PORTFOLIO_ITEMS.map((item, index) => (
+        <article class="portfolio-showcase__card" data-portfolio-card data-position={index} aria-hidden={index > 0 ? 'true' : undefined}>
+          <div class="portfolio-showcase__copy">
+            <p class="portfolio-showcase__category">{item.category}</p>
+            <h3>{item.title}</h3>
+            <p class="portfolio-showcase__headline">{item.headline}</p>
+            {item.href && (
+              <a class="portfolio-showcase__link" href={item.href} target="_blank" rel="noreferrer" tabindex={index > 0 ? -1 : undefined}>
+                {item.hrefLabel} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+          <div class="portfolio-showcase__visual" aria-hidden="true">
+            <svg viewBox="0 0 120 104" set:html={SILHOUETTES[item.silhouette]} />
+          </div>
+        </article>
+      ))}
+    </div>
     <button type="button" class="portfolio-showcase__prev" data-portfolio-prev aria-label="Karya sebelumnya">←</button>
+    <p class="portfolio-showcase__mobile-count" data-portfolio-mobile-count aria-hidden="true">Karya 1 dari {PORTFOLIO_ITEMS.length}</p>
     <button type="button" class="portfolio-showcase__next" data-portfolio-next aria-label="Karya berikutnya">→</button>
   </div>
   <p class="portfolio-showcase__status" data-portfolio-status aria-live="polite">Karya 1 dari {PORTFOLIO_ITEMS.length}</p>
@@ -72,6 +75,7 @@ const SILHOUETTES: Record<string, string> = {
     const cards = [...root.querySelectorAll('[data-portfolio-card]')] as HTMLElement[];
     const status = root.querySelector('[data-portfolio-status]');
     const count = root.querySelector('[data-portfolio-count]');
+    const mobileCount = root.querySelector('[data-portfolio-mobile-count]');
     const modal = root.querySelector('[data-portfolio-modal]') as HTMLDialogElement | null;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let active = 0;
@@ -86,6 +90,7 @@ const SILHOUETTES: Record<string, string> = {
       const label = 'Karya ' + (active + 1) + ' dari ' + cards.length;
       if (status) status.textContent = label;
       if (count) count.textContent = label;
+      if (mobileCount) mobileCount.textContent = label;
     };
     const go = (step: number) => {
       if (busy) return;

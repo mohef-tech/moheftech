@@ -1,0 +1,90 @@
+---
+import { buildWhatsAppUrl, type WhatsAppContext } from '../config/site';
+import { FOOTER_SITEMAP_ITEMS } from '../data/site-meta';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  currentPath: string;
+  whatsappContext?: WhatsAppContext;
+}
+
+const { currentPath, whatsappContext = { type: 'general' } } = Astro.props;
+
+function normalizePath(path: string): string {
+  if (path === '/') return '/';
+  return path.replace(/\/+$/, '');
+}
+
+const normalizedCurrent = normalizePath(currentPath);
+
+function isActiveNav(href: string): boolean {
+  const normalizedHref = normalizePath(href);
+  if (normalizedHref === '/solusi') {
+    return (
+      normalizedCurrent === '/solusi' ||
+      normalizedCurrent.startsWith('/solusi/')
+    );
+  }
+  return normalizedCurrent === normalizedHref;
+}
+
+const iconByHref: Record<string, IconName> = {
+  '/': 'home',
+  '/solusi': 'layers',
+  '/katalog': 'grid',
+  '/tentang': 'info',
+};
+
+const whatsappUrl = buildWhatsAppUrl(whatsappContext);
+
+const navSlots = [
+  ...FOOTER_SITEMAP_ITEMS.slice(0, 2).map((item) => ({ kind: 'link' as const, item })),
+  { kind: 'cta' as const },
+  ...FOOTER_SITEMAP_ITEMS.slice(2).map((item) => ({ kind: 'link' as const, item })),
+];
+---
+
+<nav
+  class="mobile-bottom-nav"
+  aria-label="Navigasi seluler bawah"
+  data-surface="dark"
+>
+  <div class="mobile-bottom-nav__pill">
+    <ul class="mobile-bottom-nav__list">
+      {navSlots.map((slot) => {
+        if (slot.kind === 'cta') {
+          return (
+            <li class="mobile-bottom-nav__item mobile-bottom-nav__item--cta">
+              <a
+                href={whatsappUrl}
+                class="mobile-bottom-nav__cta"
+                aria-label="Konsultasi Gratis via WhatsApp"
+                data-cta
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="chat" size={18} />
+                <span class="mobile-bottom-nav__label">Konsultasi</span>
+              </a>
+            </li>
+          );
+        }
+
+        const active = isActiveNav(slot.item.href);
+        const iconName = iconByHref[slot.item.href] ?? 'info';
+        return (
+          <li class="mobile-bottom-nav__item">
+            <a
+              href={slot.item.href}
+              class="mobile-bottom-nav__link"
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon name={iconName} size={18} />
+              <span class="mobile-bottom-nav__label">{slot.item.label}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</nav>

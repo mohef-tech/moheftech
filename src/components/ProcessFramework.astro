@@ -65,25 +65,61 @@ import { PROCESS_STEPS } from '../data/process';
       ))}
     </div>
 
+    <div class="process-framework__indicator" data-process-indicator aria-live="polite">
+      <span class="process-framework__dots" aria-hidden="true">
+        {PROCESS_STEPS.map((_, index) => (
+          <span class="process-framework__dot" data-process-dot data-active={index === 0 ? 'true' : 'false'}></span>
+        ))}
+      </span>
+      <span class="process-framework__status" data-process-status>
+        Tahap 1 dari {PROCESS_STEPS.length}
+      </span>
+    </div>
+
     <button type="button" class="process-framework__arrow" data-process-next aria-label="Tahap berikutnya">→</button>
   </div>
 </div>
 
 <script>
   document.querySelectorAll('[data-process-framework]').forEach((root) => {
+    const pillsList = root.querySelector<HTMLElement>('.process-framework__pills');
     const pills = [...root.querySelectorAll<HTMLElement>('[data-process-pill]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-process-panel]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-process-dot]')];
+    const status = root.querySelector<HTMLElement>('[data-process-status]');
+    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
-    const show = (next: number, focusTab = false) => {
+
+    const scrollActivePillIntoView = (pill: HTMLElement) => {
+      if (!pillsList || pillsList.scrollWidth <= pillsList.clientWidth) {
+        return;
+      }
+      const targetLeft = pill.offsetLeft - (pillsList.clientWidth - pill.offsetWidth) / 2;
+      const maxLeft = pillsList.scrollWidth - pillsList.clientWidth;
+      const clampedLeft = Math.max(0, Math.min(maxLeft, targetLeft));
+      pillsList.scrollTo({
+        left: clampedLeft,
+        behavior: reduceMotionQuery.matches ? 'auto' : 'smooth',
+      });
+    };
+
+    const show = (next: number, focusTab = false, scrollPill = true) => {
       active = (next + panels.length) % panels.length;
       pills.forEach((pill, index) => {
         pill.setAttribute('aria-selected', String(index === active));
         pill.tabIndex = index === active ? 0 : -1;
       });
       panels.forEach((panel, index) => { panel.hidden = index !== active; });
-      if (focusTab) {
-        const tab = pills[active];
-        if (tab) tab.focus();
+      dots.forEach((dot, index) => { dot.dataset.active = String(index === active); });
+      if (status) {
+        status.textContent = `Tahap ${active + 1} dari ${panels.length}`;
+      }
+      const activePill = pills[active];
+      if (scrollPill && activePill) {
+        scrollActivePillIntoView(activePill);
+      }
+      if (focusTab && activePill) {
+        activePill.focus();
       }
     };
     pills.forEach((pill, index) => pill.addEventListener('click', () => show(index)));
@@ -96,6 +132,6 @@ import { PROCESS_STEPS } from '../data/process';
     }));
     root.querySelector('[data-process-prev]')?.addEventListener('click', () => show(active - 1));
     root.querySelector('[data-process-next]')?.addEventListener('click', () => show(active + 1));
-    show(0);
+    show(0, false, false);
   });
 </script>
