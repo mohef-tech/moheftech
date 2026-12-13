@@ -1,5 +1,26 @@
+# Dependensi dan hasil build
 node_modules/
 dist/
 .astro/
 .wrangler/
+
+# Sistem operasi dan editor
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Lingkungan dan rahasia lokal
+.env
+.env.*
+!.env.example
+*.local
+
+# Alat kerja lokal, bukan isi situs
+.agents/
+referensi-bottom-navbar.png
+
+# Log
+*.log
+npm-debug.log*
+pnpm-debug.log*

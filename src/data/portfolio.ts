@@ -25,9 +25,9 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     { category: 'Sistem Organisasi', title: 'PMII Sidoarjo', headline: 'Administrasi organisasi dengan alur persetujuan SK.', silhouette: 'org' },
     { category: 'Sistem Sekolah', title: 'Pembayaran SPP', headline: 'Pembayaran SPP untuk SIT Permata Mulia Mojosari.', silhouette: 'school' },
     { category: 'Manajemen Gudang', title: 'Gudang Clarice Beauty', headline: 'Otomatisasi stok dan pelacakan produk berbasis Laravel.', silhouette: 'box' },
-    { category: 'Penjadwalan', title: 'Penjadwalan Samapta', headline: 'Penjadwalan tugas dan personel yang rapi dan terpantau.', silhouette: 'cal' },
+    { category: 'Penjadwalan', title: 'Penjadwalan Samapta', headline: 'Penjadwalan satuan Sabhara Polres Mojokerto, dipakai internal di sana.', silhouette: 'cal' },
     { category: 'POS & Invoice', title: 'Zaraya MUA', headline: 'Kasir Flutter untuk otomatisasi cetak nota Zaraya MUA Sidoarjo.', silhouette: 'invoice' },
     { category: 'Pemetaan Digital', title: 'Peta Sebaran Infrastruktur', headline: 'Visualisasi sebaran proyek infrastruktur Kabupaten Mojokerto.', silhouette: 'map' },
-    { category: 'Penilaian', title: 'Mohef Assessment', headline: 'Sistem penilaian yang sedang dikembangkan.', silhouette: 'assess' },
+    { category: 'Penilaian', title: 'Mohef Assessment', headline: 'Sistem penilaian untuk kenaikan jabatan, rekrutmen, dan ujian sekolah. Sedang dikembangkan.', silhouette: 'assess' },
     { category: 'Studio Konten', title: 'Mohef Content Studio', headline: 'Produksi video programatik untuk konten Mohef Tech.', silhouette: 'studio' },
 ] as const;
