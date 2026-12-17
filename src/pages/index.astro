@@ -66,6 +66,70 @@ const heroWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
       <ul class="solution-rows reveal">
         {SOLUTIONS.map((solution) => (
           <li class="solution-row">
+            <div class="solution-row__geo" aria-hidden="true">
+              {solution.slug === 'it-terurus' && (
+                <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMaxYMid slice" focusable="false">
+                  <path d="M276 54H320L328 42L336 66L344 49L350 54H372" stroke="#63A4FF" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="372" cy="54" r="2.5" fill="#63A4FF" fill-opacity="0.4" />
+                  <g stroke="#1B4D60" stroke-width="1.15">
+                    <rect x="228" y="372" width="144" height="19" rx="3" />
+                    <rect x="228" y="397" width="144" height="19" rx="3" />
+                    <rect x="228" y="422" width="144" height="19" rx="3" />
+                    <rect x="228" y="447" width="144" height="19" rx="3" />
+                  </g>
+                  <g stroke="#63A4FF" stroke-width="1.15" stroke-opacity="0.26" stroke-linecap="round">
+                    <path d="M240 381.5H296M240 406.5H296M240 431.5H296M240 456.5H296" />
+                    <path d="M228 372H260M228 397H276" stroke-opacity="0.34" />
+                  </g>
+                  <g fill="#63A4FF" fill-opacity="0.42">
+                    <circle cx="352" cy="381.5" r="2.2" />
+                    <circle cx="361" cy="381.5" r="2.2" fill-opacity="0.2" />
+                    <circle cx="352" cy="406.5" r="2.2" />
+                    <circle cx="361" cy="406.5" r="2.2" fill-opacity="0.2" />
+                    <circle cx="352" cy="431.5" r="2.2" />
+                    <circle cx="361" cy="431.5" r="2.2" fill-opacity="0.2" />
+                    <circle cx="352" cy="456.5" r="2.2" />
+                    <circle cx="361" cy="456.5" r="2.2" fill-opacity="0.2" />
+                  </g>
+                </svg>
+              )}
+              {solution.slug === 'software-ai' && (
+                <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMaxYMid slice" focusable="false">
+                  <path d="M312 48L348 70" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.22" stroke-dasharray="3 4" />
+                  <circle cx="312" cy="48" r="2.5" fill="#63A4FF" fill-opacity="0.38" />
+                  <circle cx="348" cy="70" r="5" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.26" />
+                  <circle cx="348" cy="70" r="2.2" fill="#63A4FF" fill-opacity="0.44" />
+                  <path d="M250 384H284V406H316M250 400V444H294M344 396V428H316" stroke="#63A4FF" stroke-width="1.1" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round" />
+                  <g stroke="#1B4D60" stroke-width="1.15">
+                    <rect x="218" y="366" width="54" height="34" rx="4" />
+                    <rect x="316" y="362" width="56" height="34" rx="4" />
+                    <rect x="294" y="426" width="66" height="40" rx="4" />
+                  </g>
+                  <g stroke="#63A4FF" stroke-width="1.1" stroke-opacity="0.24" stroke-linecap="round">
+                    <path d="M228 378H254M228 388H244" />
+                    <path d="M326 374H356M326 384H344" />
+                    <path d="M306 440H342M306 452H330" />
+                  </g>
+                  <circle cx="284" cy="406" r="2.5" fill="#63A4FF" fill-opacity="0.44" />
+                  <circle cx="250" cy="444" r="5" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.26" />
+                  <circle cx="250" cy="444" r="2.2" fill="#63A4FF" fill-opacity="0.44" />
+                  <circle cx="316" cy="426" r="2.5" fill="#63A4FF" fill-opacity="0.44" />
+                </svg>
+              )}
+              {solution.slug === 'infrastruktur-perangkat' && (
+                <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMaxYMid slice" focusable="false">
+                  <polygon points="348,32 372,46 372,74 348,88 324,74 324,46" stroke="#1B4D60" stroke-width="1.1" />
+                  <path d="M324 46L348 60L372 46M348 60V88" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.24" />
+                  <path d="M302 356V432M236 386V462M368 386V462M302 416V492" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="3 4" />
+                  <polygon points="302,402 368,432 302,462 236,432" stroke="#1B4D60" stroke-width="1.15" />
+                  <polygon points="302,379 368,409 302,439 236,409" stroke="#63A4FF" stroke-width="1.1" stroke-opacity="0.24" />
+                  <polygon points="302,356 368,386 302,416 236,386" stroke="#63A4FF" stroke-width="1.2" stroke-opacity="0.34" />
+                  <circle cx="302" cy="386" r="2.5" fill="#63A4FF" fill-opacity="0.42" />
+                  <circle cx="368" cy="386" r="4.5" stroke="#63A4FF" stroke-width="1" stroke-opacity="0.26" />
+                  <circle cx="368" cy="386" r="2" fill="#63A4FF" fill-opacity="0.46" />
+                </svg>
+              )}
+            </div>
             <p class="solution-row__head">
               <span class="solution-row__number tabular-num">{solution.number}</span>
               <span class="solution-row__name">{solution.name}</span>

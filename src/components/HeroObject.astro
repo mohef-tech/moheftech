@@ -3,174 +3,486 @@
 </div>
 
 <script>
-  import * as THREE from 'three';
+  type Three = typeof import('three');
+  type ModSpec = [x: number, z: number, w: number, h: number, d: number, kind: 'navy' | 'blue' | 'glass'];
 
+  const wrap = document.querySelector<HTMLElement>('.hero-object');
   const canvas = document.getElementById('hero-object-canvas');
+  // Sama dengan breakpoint CSS .hero-object (64rem); di bawahnya three.js tidak dimuat.
+  const desktop = window.matchMedia('(min-width: 64rem)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (canvas instanceof HTMLCanvasElement) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Sejajarkan batas kiri objek dengan awal teks menu "Solusi" dan batas kanan dengan tombol "Konsultasi Gratis".
+  const syncBounds = () => {
+    if (!wrap || !desktop.matches) return;
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const firstLink = document.querySelector<HTMLElement>('.site-header__desktop .header-nav-link');
+    const cta = document.querySelector<HTMLElement>('.site-header__desktop .btn-cta');
+    if (!header || header.classList.contains('is-scrolled') || !firstLink || !cta) return;
+    const padLeft = parseFloat(getComputedStyle(firstLink).paddingLeft) || 0;
+    const leftEdge = firstLink.getBoundingClientRect().left + padLeft;
+    const rightEdge = cta.getBoundingClientRect().right;
+    const span = Math.round(rightEdge - leftEdge);
+    if (span >= 320 && span <= 720) {
+      wrap.style.setProperty('--hero-object-span', `${span}px`);
+    }
+  };
+
+  let booted = false;
+  const boot = () => {
+    syncBounds();
+    if (booted || !desktop.matches || !wrap || !(canvas instanceof HTMLCanvasElement)) return;
+    booted = true;
+    import('three').then((THREE) => initScene(THREE, wrap, canvas));
+  };
+  boot();
+  document.fonts?.ready.then(syncBounds);
+  desktop.addEventListener('change', boot);
+  window.addEventListener('resize', syncBounds, { passive: true });
+  const headerDesktop = document.querySelector<HTMLElement>('.site-header__desktop');
+  if (headerDesktop) new ResizeObserver(syncBounds).observe(headerDesktop);
+
+  function initScene(THREE: Three, wrap: HTMLElement, canvas: HTMLCanvasElement) {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(6.4, 5.2, 7.4);
-    camera.lookAt(0, 0.25, 0);
+    const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
+    const ELEV = THREE.MathUtils.degToRad(31);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-    keyLight.position.set(4, 7, 5);
-    scene.add(keyLight);
-    const blueLight = new THREE.PointLight(0x63a4ff, 18, 12);
-    blueLight.position.set(-3, 3, 3);
-    scene.add(blueLight);
+    scene.add(new THREE.HemisphereLight(0xdcf0ff, 0x0a2a35, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
+    key.position.set(6, 11, 7);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x88c0ff, 1.2);
+    rim.position.set(-7, 5, -5);
+    scene.add(rim);
 
     const root = new THREE.Group();
-    root.rotation.y = -0.12;
-    root.position.x = 0.58;
-    root.position.y = 0.48;
-    root.scale.setScalar(0.98);
+    const BASE_ROT_Y = Math.PI / 4;
+    root.rotation.y = BASE_ROT_Y;
     scene.add(root);
 
-    const navy = new THREE.MeshStandardMaterial({ color: 0x0a2a35, roughness: 0.42, metalness: 0.28 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x071e27, roughness: 0.5, metalness: 0.35 });
-    const blue = new THREE.MeshStandardMaterial({ color: 0x0056d2, roughness: 0.28, metalness: 0.18 });
-    const lightBlue = new THREE.MeshStandardMaterial({ color: 0x63a4ff, roughness: 0.24, metalness: 0.12, emissive: 0x123f7a, emissiveIntensity: 0.55 });
-    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.08 });
-    const glass = new THREE.MeshPhysicalMaterial({
-      color: 0x1d6fe8,
-      roughness: 0.16,
-      metalness: 0.05,
-      transparent: true,
-      opacity: 0.82,
-    });
+    const S = 4.2;
+    const Y_INFRA = -1.88;
+    const Y_SOFT = 0;
+    const Y_AI = 1.88;
 
-    const infra = new THREE.Group();
-    infra.position.y = -1.82;
-    const server = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.62, 2.65), navy);
-    infra.add(server);
-    const serverTop = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.1, 2.4), dark);
-    serverTop.position.y = 0.36;
-    infra.add(serverTop);
-    for (let i = 0; i < 5; i += 1) {
-      const vent = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.055, 0.035), lightBlue);
-      vent.position.set(-0.82, -0.16 + i * 0.1, 1.345);
-      infra.add(vent);
-    }
-    [-0.12, 0.14].forEach((y, index) => {
-      const lamp = new THREE.Mesh(
-        new THREE.SphereGeometry(0.075, 20, 20),
-        index === 0 ? lightBlue : white,
+    const unitBox = new THREE.BoxGeometry(1, 1, 1);
+    const m4 = new THREE.Matrix4();
+    const pos = new THREE.Vector3();
+    const scl = new THREE.Vector3();
+    const idQuat = new THREE.Quaternion();
+    const color = new THREE.Color();
+
+    const setInst = (mesh: InstanceType<Three['InstancedMesh']>, i: number, x: number, y: number, z: number, sx: number, sy: number, sz: number) => {
+      pos.set(x, y, z);
+      scl.set(sx, sy, sz);
+      mesh.setMatrixAt(i, m4.compose(pos, idQuat, scl));
+    };
+
+    const addBoxEdges = (pts: number[], cx: number, cy: number, cz: number, w: number, h: number, d: number) => {
+      const x0 = cx - w / 2, x1 = cx + w / 2;
+      const y0 = cy - h / 2, y1 = cy + h / 2;
+      const z0 = cz - d / 2, z1 = cz + d / 2;
+      pts.push(
+        x0, y0, z0, x1, y0, z0, x1, y0, z0, x1, y0, z1, x1, y0, z1, x0, y0, z1, x0, y0, z1, x0, y0, z0,
+        x0, y1, z0, x1, y1, z0, x1, y1, z0, x1, y1, z1, x1, y1, z1, x0, y1, z1, x0, y1, z1, x0, y1, z0,
+        x0, y0, z0, x0, y1, z0, x1, y0, z0, x1, y1, z0, x1, y0, z1, x1, y1, z1, x0, y0, z1, x0, y1, z1,
       );
-      lamp.position.set(1.25 + index * 0.34, y, 1.36);
-      infra.add(lamp);
-    });
+    };
+
+    const makeLines = (pts: number[], hex: number, opacity: number) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity }));
+    };
+
+    // -------------------------------------------------------------------------
+    // Lapis 01 (Bawah) — Infrastruktur: lempeng navy + 4x4 slot rak presisi
+    // -------------------------------------------------------------------------
+    const infra = new THREE.Group();
+    infra.position.y = Y_INFRA;
     root.add(infra);
 
-    const software = new THREE.Group();
-    software.position.y = -0.18;
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.2, 2.35), glass);
-    software.add(panel);
-    const panelEdge = new THREE.Mesh(
-      new THREE.BoxGeometry(3.34, 0.07, 2.44),
-      new THREE.MeshBasicMaterial({ color: 0x9cc4ff, wireframe: true, transparent: true, opacity: 0.35 }),
+    const navyMat = new THREE.MeshStandardMaterial({ color: 0x0a2a35, roughness: 0.46, metalness: 0.34 });
+    const trayGeo = new THREE.BoxGeometry(S, 0.14, S);
+    infra.add(new THREE.Mesh(trayGeo, navyMat));
+    infra.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(trayGeo),
+      new THREE.LineBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.52 }),
+    ));
+    const lip = new THREE.Mesh(
+      new THREE.BoxGeometry(S + 0.06, 0.032, S + 0.06),
+      new THREE.MeshStandardMaterial({ color: 0x103c4d, roughness: 0.42, metalness: 0.36 }),
     );
-    software.add(panelEdge);
-    [0.42, 0.78, 0.58, 1.02].forEach((height, index) => {
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.3, height, 0.3), index === 3 ? white : lightBlue);
-      bar.position.set(-1.05 + index * 0.58, 0.1 + height / 2, 0.48);
-      software.add(bar);
-    });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 16, 48), white);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(0.92, 0.2, -0.48);
-    software.add(ring);
-    const ringCore = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), lightBlue);
-    ringCore.position.copy(ring.position);
-    ringCore.position.y += 0.08;
-    software.add(ringCore);
+    lip.position.y = -0.082;
+    infra.add(lip);
+    const recess = new THREE.Mesh(
+      new THREE.BoxGeometry(S - 0.24, 0.02, S - 0.24),
+      new THREE.MeshStandardMaterial({ color: 0x061921, roughness: 0.6, metalness: 0.25 }),
+    );
+    recess.position.y = 0.072;
+    infra.add(recess);
+
+    const bayCoords = [-1.44, -0.48, 0.48, 1.44];
+    const bayMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshStandardMaterial({ color: 0x0d3342, roughness: 0.42, metalness: 0.36 }),
+      16,
+    );
+    const slotMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshStandardMaterial({ color: 0x1a546d, roughness: 0.35, metalness: 0.28 }),
+      64,
+    );
+    const ledMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      32,
+    );
+    const bayEdgePts: number[] = [];
+    let bi = 0, si = 0, li = 0;
+    for (const bx of bayCoords) {
+      for (const bz of bayCoords) {
+        setInst(bayMesh, bi++, bx, 0.115, bz, 0.82, 0.078, 0.82);
+        addBoxEdges(bayEdgePts, bx, 0.115, bz, 0.82, 0.078, 0.82);
+        for (let k = 0; k < 4; k += 1) {
+          const sz = bz - 0.24 + k * 0.16;
+          setInst(slotMesh, si++, bx - 0.04, 0.16, sz, 0.58, 0.018, 0.052);
+        }
+        setInst(ledMesh, li, bx + 0.31, 0.162, bz - 0.2, 0.07, 0.016, 0.032);
+        ledMesh.setColorAt(li++, color.set(0x63a4ff));
+        setInst(ledMesh, li, bx + 0.31, 0.162, bz + 0.2, 0.07, 0.016, 0.032);
+        ledMesh.setColorAt(li++, color.set((bi % 3 === 0) ? 0xffffff : 0x63a4ff));
+      }
+    }
+    infra.add(bayMesh, slotMesh, ledMesh, makeLines(bayEdgePts, 0x4b8fb8, 0.5));
+
+    const chanPts: number[] = [];
+    for (const c of [-0.96, 0, 0.96]) {
+      chanPts.push(-1.92, 0.086, c, 1.92, 0.086, c, c, 0.086, -1.92, c, 0.086, 1.92);
+    }
+    infra.add(makeLines(chanPts, 0x2b6d91, 0.42));
+
+    // -------------------------------------------------------------------------
+    // Lapis 02 (Tengah) — Software: lempeng kaca + modul kotak timbul bervariasi
+    // -------------------------------------------------------------------------
+    const software = new THREE.Group();
+    software.position.y = Y_SOFT;
     root.add(software);
 
-    const ai = new THREE.Group();
-    ai.position.y = 1.58;
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.58, 2), white);
-    ai.add(core);
-    const coreInner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), blue);
-    ai.add(coreInner);
-    const orbit = new THREE.Mesh(
-      new THREE.TorusGeometry(1.02, 0.018, 10, 96),
-      new THREE.MeshBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.72 }),
-    );
-    orbit.rotation.x = Math.PI / 2.35;
-    orbit.rotation.y = 0.35;
-    ai.add(orbit);
-    const nodes = new THREE.Group();
-    for (let i = 0; i < 6; i += 1) {
-      const angle = (i / 6) * Math.PI * 2;
-      const node = new THREE.Mesh(
-        new THREE.SphereGeometry(i % 2 === 0 ? 0.1 : 0.075, 20, 20),
-        i % 2 === 0 ? lightBlue : white,
-      );
-      node.position.set(Math.cos(angle) * 1.02, Math.sin(angle) * 0.28, Math.sin(angle) * 0.82);
-      nodes.add(node);
-      const lineGeometry = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(0, 0, 0),
-        node.position.clone(),
-      ]);
-      nodes.add(new THREE.Line(
-        lineGeometry,
-        new THREE.LineBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.42 }),
-      ));
+    const midSlabGeo = new THREE.BoxGeometry(S, 0.072, S);
+    software.add(new THREE.Mesh(
+      midSlabGeo,
+      new THREE.MeshStandardMaterial({
+        color: 0x164a70,
+        roughness: 0.16,
+        metalness: 0.12,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+      }),
+    ));
+    software.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(midSlabGeo),
+      new THREE.LineBasicMaterial({ color: 0x82bbff, transparent: true, opacity: 0.68 }),
+    ));
+
+    const busPts: number[] = [];
+    for (const v of [-1.41, -0.94, -0.47, 0, 0.47, 0.94, 1.41]) {
+      busPts.push(-1.86, 0.04, v, 1.86, 0.04, v, v, 0.04, -1.86, v, 0.04, 1.86);
     }
-    ai.add(nodes);
+    software.add(makeLines(busPts, 0x63a4ff, 0.24));
+
+    const modules: ModSpec[] = [
+      [0.0, 0.0, 0.72, 0.28, 0.72, 'glass'],
+      [-1.28, -1.28, 0.68, 0.24, 0.66, 'navy'],
+      [-0.58, -1.36, 0.36, 0.16, 0.38, 'glass'],
+      [-1.44, -0.58, 0.36, 0.15, 0.34, 'blue'],
+      [-0.68, -0.68, 0.40, 0.20, 0.40, 'glass'],
+      [1.28, -1.24, 0.68, 0.26, 0.64, 'glass'],
+      [0.56, -1.34, 0.40, 0.17, 0.42, 'blue'],
+      [0.68, -0.66, 0.42, 0.22, 0.40, 'navy'],
+      [1.44, -0.56, 0.34, 0.14, 0.34, 'glass'],
+      [-1.26, 1.24, 0.68, 0.25, 0.66, 'glass'],
+      [-0.56, 1.34, 0.38, 0.18, 0.40, 'blue'],
+      [-0.68, 0.66, 0.42, 0.21, 0.40, 'navy'],
+      [-1.44, 0.56, 0.34, 0.14, 0.34, 'blue'],
+      [1.28, 1.26, 0.68, 0.24, 0.64, 'navy'],
+      [0.58, 1.36, 0.36, 0.16, 0.38, 'glass'],
+      [0.68, 0.68, 0.42, 0.23, 0.42, 'glass'],
+      [1.44, 0.58, 0.36, 0.15, 0.34, 'blue'],
+      [0.0, -1.04, 0.48, 0.19, 0.42, 'navy'],
+      [0.0, 1.06, 0.52, 0.24, 0.46, 'glass'],
+      [-1.08, 0.0, 0.46, 0.20, 0.50, 'blue'],
+      [1.08, 0.0, 0.48, 0.22, 0.48, 'glass'],
+      [0.0, -1.62, 0.34, 0.12, 0.24, 'glass'],
+      [0.0, 1.62, 0.34, 0.13, 0.24, 'blue'],
+      [-1.62, 0.0, 0.24, 0.12, 0.34, 'glass'],
+      [1.62, 0.0, 0.24, 0.12, 0.34, 'navy'],
+    ];
+
+    const solidSpecs = modules.filter((m) => m[5] !== 'glass');
+    const glassSpecs = modules.filter((m) => m[5] === 'glass');
+    const solidModMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshStandardMaterial({ roughness: 0.38, metalness: 0.2 }),
+      solidSpecs.length,
+    );
+    const glassModMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshStandardMaterial({
+        color: 0x7cb8ff,
+        roughness: 0.14,
+        metalness: 0.08,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+      }),
+      glassSpecs.length,
+    );
+
+    const modEdgePts: number[] = [];
+    solidSpecs.forEach(([x, z, w, h, d, kind], i) => {
+      const cy = 0.036 + h / 2;
+      setInst(solidModMesh, i, x, cy, z, w, h, d);
+      solidModMesh.setColorAt(i, color.set(kind === 'blue' ? 0x1e74c8 : 0x13445e));
+      addBoxEdges(modEdgePts, x, cy, z, w, h, d);
+    });
+    glassSpecs.forEach(([x, z, w, h, d], i) => {
+      const cy = 0.036 + h / 2;
+      setInst(glassModMesh, i, x, cy, z, w, h, d);
+      addBoxEdges(modEdgePts, x, cy, z, w, h, d);
+    });
+    software.add(solidModMesh, glassModMesh, makeLines(modEdgePts, 0x99c8ff, 0.55));
+
+    // -------------------------------------------------------------------------
+    // Lapis 03 (Atas) — AI: lempeng paling tipis + kisi titik teratur
+    // -------------------------------------------------------------------------
+    const ai = new THREE.Group();
+    ai.position.y = Y_AI;
     root.add(ai);
 
-    const connectorGeometry = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, -1.12, 0),
-      new THREE.Vector3(0, 0.72, 0),
-    ]);
-    root.add(new THREE.Line(
-      connectorGeometry,
-      new THREE.LineDashedMaterial({ color: 0x63a4ff, dashSize: 0.09, gapSize: 0.09, transparent: true, opacity: 0.65 }),
+    const topSlabGeo = new THREE.BoxGeometry(S, 0.044, S);
+    ai.add(new THREE.Mesh(
+      topSlabGeo,
+      new THREE.MeshStandardMaterial({
+        color: 0x63a4ff,
+        roughness: 0.12,
+        metalness: 0.06,
+        transparent: true,
+        opacity: 0.13,
+        depthWrite: false,
+      }),
     ));
-    (root.children[root.children.length - 1] as THREE.Line).computeLineDistances();
+    ai.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(topSlabGeo),
+      new THREE.LineBasicMaterial({ color: 0xaad2ff, transparent: true, opacity: 0.78 }),
+    ));
 
-    const resize = () => {
-      const width = canvas.clientWidth || 560;
-      const height = canvas.clientHeight || width;
+    const STEP = 0.47;
+    const HALF_GRID = 4 * STEP;
+    const gridPts: number[] = [];
+    for (let i = -4; i <= 4; i += 1) {
+      const p = i * STEP;
+      gridPts.push(-HALF_GRID, 0.025, p, HALF_GRID, 0.025, p, p, 0.025, -HALF_GRID, p, 0.025, HALF_GRID);
+    }
+    // Diagonal bantu tipis pada kuadran tengah agar pola matriks terbaca seperti diagram arsitektur.
+    const d1 = 2 * STEP;
+    gridPts.push(
+      -d1, 0.026, 0, 0, 0.026, -d1, 0, 0.026, -d1, d1, 0.026, 0,
+      d1, 0.026, 0, 0, 0.026, d1, 0, 0.026, d1, -d1, 0.026, 0,
+    );
+    ai.add(makeLines(gridPts, 0x63a4ff, 0.3));
+
+    const crossPts: number[] = [];
+    for (let ix = -3; ix <= 3; ix += 2) {
+      for (let iz = -3; iz <= 3; iz += 2) {
+        const cx = ix * STEP + STEP / 2;
+        const cz = iz * STEP + STEP / 2;
+        crossPts.push(cx - 0.06, 0.026, cz, cx + 0.06, 0.026, cz, cx, 0.026, cz - 0.06, cx, 0.026, cz + 0.06);
+      }
+    }
+    ai.add(makeLines(crossPts, 0xb8daff, 0.42));
+
+    const dotMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.84 }),
+      81,
+    );
+    let di = 0;
+    for (let ix = -4; ix <= 4; ix += 1) {
+      for (let iz = -4; iz <= 4; iz += 1) {
+        setInst(dotMesh, di++, ix * STEP, 0.032, iz * STEP, 0.044, 0.016, 0.044);
+      }
+    }
+    ai.add(dotMesh);
+
+    const channels: [number, number][] = [
+      [0, 0],
+      [-STEP, -STEP], [STEP, -STEP], [-STEP, STEP], [STEP, STEP],
+      [0, -2 * STEP], [0, 2 * STEP], [-2 * STEP, 0], [2 * STEP, 0],
+      [-3 * STEP, -3 * STEP], [3 * STEP, -3 * STEP], [-3 * STEP, 3 * STEP], [3 * STEP, 3 * STEP],
+    ];
+
+    const hubMesh = new THREE.InstancedMesh(unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff }), channels.length);
+    const hubHaloMesh = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.38, depthWrite: false }),
+      channels.length,
+    );
+    channels.forEach(([x, z], i) => {
+      setInst(hubMesh, i, x, 0.038, z, 0.072, 0.022, 0.072);
+      setInst(hubHaloMesh, i, x, 0.028, z, 0.14, 0.008, 0.14);
+    });
+    ai.add(hubMesh, hubHaloMesh);
+
+    // -------------------------------------------------------------------------
+    // Jalur vertikal antarlapis + denyut cahaya naik berkala
+    // -------------------------------------------------------------------------
+    const connPos = new Float32Array(channels.length * 6);
+    const connGeo = new THREE.BufferGeometry();
+    connGeo.setAttribute('position', new THREE.BufferAttribute(connPos, 3));
+    root.add(new THREE.LineSegments(
+      connGeo,
+      new THREE.LineBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.34 }),
+    ));
+
+    const upperRayPts: number[] = [];
+    channels.slice(0, 9).forEach(([x, z]) => {
+      upperRayPts.push(x, 0.05, z, x, 0.44, z);
+    });
+    ai.add(makeLines(upperRayPts, 0x8ec4ff, 0.22));
+
+    const pulseCore = new THREE.InstancedMesh(unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff }), channels.length);
+    const pulseHalo = new THREE.InstancedMesh(
+      unitBox,
+      new THREE.MeshBasicMaterial({ color: 0x63a4ff, transparent: true, opacity: 0.34, depthWrite: false }),
+      channels.length,
+    );
+    root.add(pulseCore, pulseHalo);
+
+    const pulseOffsets = channels.map((_, i) => (i * 0.6180339) % 1);
+    const updatePose = (t: number, isStatic = false) => {
+      const y1 = isStatic ? Y_INFRA : Y_INFRA + Math.sin(t * 0.55) * 0.036;
+      const y2 = isStatic ? Y_SOFT : Y_SOFT + Math.sin(t * 0.55 + 1.3) * 0.042;
+      const y3 = isStatic ? Y_AI : Y_AI + Math.sin(t * 0.55 + 2.6) * 0.048;
+      infra.position.y = y1;
+      software.position.y = y2;
+      ai.position.y = y3;
+
+      const bottomY = y1 + 0.16;
+      const topY = y3 + 0.02;
+      const spanY = topY - bottomY;
+      for (let i = 0; i < channels.length; i += 1) {
+        const [x, z] = channels[i];
+        const o = i * 6;
+        connPos[o] = x; connPos[o + 1] = bottomY; connPos[o + 2] = z;
+        connPos[o + 3] = x; connPos[o + 4] = topY; connPos[o + 5] = z;
+
+        const cycle = isStatic ? 0.22 + (i % 5) * 0.14 : (t * 0.22 + pulseOffsets[i]) % 1;
+        // 65% durasi siklus aktif bergerak naik, sisanya jeda tenang agar tidak ramai.
+        if (cycle <= 0.65 || isStatic) {
+          const p = isStatic ? cycle : cycle / 0.65;
+          const amp = Math.sin(p * Math.PI);
+          const py = bottomY + p * spanY;
+          setInst(pulseCore, i, x, py, z, 0.036, 0.24 * amp, 0.036);
+          setInst(pulseHalo, i, x, py, z, 0.082, 0.36 * amp, 0.082);
+        } else {
+          setInst(pulseCore, i, x, bottomY, z, 0, 0, 0);
+          setInst(pulseHalo, i, x, bottomY, z, 0, 0, 0);
+        }
+      }
+      connGeo.attributes.position.needsUpdate = true;
+      pulseCore.instanceMatrix.needsUpdate = true;
+      pulseHalo.instanceMatrix.needsUpdate = true;
+    };
+
+    const fitCamera = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      const halfFov = THREE.MathUtils.degToRad(camera.fov * 0.5);
+      // Lebar diagonal lempeng S*sqrt(2) ≈ 5.94; margin tipis ~2% agar pas di garis Solusi..Konsultasi Gratis.
+      const distW = (5.98 * 0.5) / (Math.tan(halfFov) * camera.aspect);
+      const distH = (7.25 * 0.5) / Math.tan(halfFov);
+      const dist = Math.max(distW, distH);
+      camera.position.set(0, dist * Math.sin(ELEV), dist * Math.cos(ELEV));
+      camera.lookAt(0, 0.08, 0);
     };
-    resize();
-    window.addEventListener('resize', resize);
 
-    let pointerX = 0;
-    let pointerY = 0;
-    if (!reduceMotion) {
-      window.addEventListener('pointermove', (event) => {
-        pointerX = (event.clientX / window.innerWidth - 0.5) * 0.22;
-        pointerY = (event.clientY / window.innerHeight - 0.5) * 0.12;
-      }, { passive: true });
-    }
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+    let lastPointerAt = 0;
+    window.addEventListener('pointermove', (event) => {
+      targetPointerX = (event.clientX / window.innerWidth - 0.5) * 0.13;
+      targetPointerY = (event.clientY / window.innerHeight - 0.5) * 0.05;
+      lastPointerAt = performance.now();
+    }, { passive: true });
+    const resetPointer = () => {
+      targetPointerX = 0;
+      targetPointerY = 0;
+    };
+    window.addEventListener('blur', resetPointer);
+    document.addEventListener('pointerleave', resetPointer);
 
-    const clock = new THREE.Clock();
-    const render = () => {
-      const t = clock.getElapsedTime();
-      if (!reduceMotion) {
-        infra.position.y = -1.82 + Math.sin(t * 0.85) * 0.045;
-        software.position.y = -0.18 + Math.sin(t * 0.85 + 1.4) * 0.065;
-        ai.position.y = 1.58 + Math.sin(t * 0.85 + 2.8) * 0.085;
-        nodes.rotation.y = t * 0.28;
-        orbit.rotation.z = t * 0.16;
-        core.rotation.y = t * 0.22;
-        coreInner.rotation.x = t * 0.3;
-        root.rotation.y += ((-0.12 + pointerX) - root.rotation.y) * 0.035;
-        root.rotation.x += ((pointerY * 0.45) - root.rotation.x) * 0.035;
-      }
+    let visible = false;
+    let frame = 0;
+    let last = 0;
+    const renderStatic = () => {
+      root.rotation.y = BASE_ROT_Y;
+      root.rotation.x = 0;
+      updatePose(0, true);
       renderer.render(scene, camera);
-      if (!reduceMotion) requestAnimationFrame(render);
     };
-    render();
+
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      if (now - last < 32) return;
+      last = now;
+      // Kembali tenang ke posisi diam setelah pointer berhenti >1.1 detik.
+      if (lastPointerAt && now - lastPointerAt > 1100) {
+        targetPointerX *= 0.92;
+        targetPointerY *= 0.92;
+      }
+      updatePose(now / 1000, false);
+      root.rotation.y += ((BASE_ROT_Y + targetPointerX) - root.rotation.y) * 0.045;
+      root.rotation.x += (targetPointerY - root.rotation.x) * 0.045;
+      renderer.render(scene, camera);
+    };
+
+    const sync = () => {
+      const run = visible && !document.hidden && desktop.matches && !reducedMotion.matches;
+      if (run && !frame) frame = requestAnimationFrame(loop);
+      if (!run && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    new ResizeObserver(() => {
+      fitCamera();
+      if (!frame) renderStatic();
+    }).observe(canvas);
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(wrap);
+    document.addEventListener('visibilitychange', sync);
+    desktop.addEventListener('change', sync);
+    reducedMotion.addEventListener('change', () => {
+      sync();
+      if (!frame) renderStatic();
+    });
+
+    fitCamera();
+    renderStatic();
   }
 </script>
