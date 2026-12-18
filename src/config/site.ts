@@ -9,7 +9,9 @@ export const SITE_CONFIG = {
     headerAriaLabel: 'Mohef Tech — Beranda',
     serviceRegion: 'Mojokerto',
     hostingPlatform: 'Cloudflare Workers Static Assets',
-    domainPlaceholder: '[PLACEHOLDER_DOMAIN_FINAL]',
+    // Asumsi langkah 6: subdomain Cloudflare Pages sampai domain custom
+    // diputuskan. Samakan dengan `site` di astro.config.mjs bila diganti.
+    siteUrl: 'https://moheftech.pages.dev',
     whatsappDisplay: '082336744354',
     whatsappInternational: '6282336744354',
 } as const;
